@@ -1,4 +1,4 @@
-name: Publicación Automática de Página Web
+name: Publicacion Automatica de Pagina Web
 
 on:
   push:
@@ -13,26 +13,51 @@ jobs:
       - name: Checkout repo
         uses: actions/checkout@v4
 
-      - name: Detect and Build
-        id: build_step
+      # 1. ANALISIS: Detecta si el repo es Node o Estático
+      - name: Analyze Repository
+        id: analyze
         shell: bash
         run: |
-
           if [ ! -f "package.json" ] && [ ! -f "index.html" ]; then
-            echo "REPOSITORIO VACÍO: No hay archivos web. Saltando publicación."
             echo "HAS_FILES=false" >> $GITHUB_ENV
+            echo "NEEDS_NODE=false" >> $GITHUB_ENV
           else
             echo "HAS_FILES=true" >> $GITHUB_ENV
             if [ -f "package.json" ]; then
-              echo "--- MODO ASTRO ---"
-              npm ci && npm run build
-              echo "WEB_SOURCE=dist/" >> $GITHUB_ENV
+               echo "NEEDS_NODE=true" >> $GITHUB_ENV
             else
-              echo "--- MODO ESTÁTICO ---"
-              echo "WEB_SOURCE=./" >> $GITHUB_ENV
+               echo "NEEDS_NODE=false" >> $GITHUB_ENV
             fi
           fi
-      
+
+      # 2. Setup Node (SIN CACHE para máxima compatibilidad)
+      - name: Setup Node.js
+        if: env.NEEDS_NODE == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      # 3. Construcción Universal
+      - name: Build Project
+        if: env.HAS_FILES == 'true'
+        shell: bash
+        run: |
+            if [ "${{ env.NEEDS_NODE }}" == "true" ]; then
+              npm install
+              npm run build --if-present
+              
+              if [ -d "dist" ]; then
+                echo "WEB_SOURCE=dist/" >> $GITHUB_ENV
+              elif [ -d "build" ]; then
+                 echo "WEB_SOURCE=build/" >> $GITHUB_ENV
+              else
+                 echo "WEB_SOURCE=./" >> $GITHUB_ENV
+              fi
+            else
+              echo "WEB_SOURCE=./" >> $GITHUB_ENV
+            fi
+
+      # 4. SSH Setup
       - name: Setup SSH
         if: env.HAS_FILES == 'true'
         shell: bash
@@ -42,34 +67,32 @@ jobs:
           chmod 600 ~/.ssh/id_ed25519
           ssh-keyscan -H "${{ secrets.DEPLOY_HOST }}" >> ~/.ssh/known_hosts
 
-      - name: 1. Deploy to Web (Publicación)
+      # 5. Despliegue a Producción
+      - name: 1. Deploy to Web
         if: env.HAS_FILES == 'true'
         shell: bash
         run: |
           USER=$(echo "${{ secrets.DEPLOY_USER }}" | xargs)
           HOST=$(echo "${{ secrets.DEPLOY_HOST }}" | xargs)
-          
           rsync -avz --delete \
             -e "ssh -i ~/.ssh/id_ed25519 -o StrictHostKeyChecking=no" \
-            --exclude '.git*' \
-            --exclude '.github*' \
-            --exclude 'node_modules/' \
+            --exclude '.git*' --exclude 'node_modules/' \
             ${{ env.WEB_SOURCE }} ${USER}@${HOST}:/var/www/astro-site/
 
-      - name: 2. Sync Source Code to Home (Almacén)
+      # 6. Backup de Código Fuente
+      - name: 2. Sync Source Code to Home
         if: env.HAS_FILES == 'true'
         shell: bash
         run: |
           USER=$(echo "${{ secrets.DEPLOY_USER }}" | xargs)
           HOST=$(echo "${{ secrets.DEPLOY_HOST }}" | xargs)
-          
           ssh -i ~/.ssh/id_ed25519 ${USER}@${HOST} "mkdir -p ~/Sitio"
-          
           rsync -avz --delete \
             -e "ssh -i ~/.ssh/id_ed25519 -o StrictHostKeyChecking=no" \
-            --exclude '.git/' \
+            --exclude '.git/' --exclude 'node_modules/' \
             ./ ${USER}@${HOST}:~/Sitio/
 
+      # 7. Permisos
       - name: Fix Permissions
         if: env.HAS_FILES == 'true'
         shell: bash
