@@ -1,0 +1,162 @@
+---
+
+import '../styles/global.css';
+import Header from '../components//header/Header.astro';
+import Footer from '../components//footer/Footer.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  noHeader?: boolean;
+  noFooter?: boolean;
+}
+
+const { 
+  title = 'Indra - Technology for the Future',
+  description = 'Global technology and consulting leader driving digital transformation',
+  noHeader = false,
+  noFooter = false
+} = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content={description}>
+  <title>{title}</title>
+  
+  
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content={description}>
+  <meta property="og:image" content="/og-image.jpg">
+  
+ 
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content={title}>
+  <meta name="twitter:description" content={description}>
+  
+
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Indra Group">
+</head>
+
+<body class="min-h-screen bg-background font-sans antialiased">
+ 
+  {!noHeader && <Header />}
+  
+
+  {!noHeader && <div class="h-28"></div>}
+  
+
+  <main class="flex-grow">
+    <slot />
+  </main>
+  
+ 
+  {!noFooter && <Footer />}
+  
+
+  <script is:inline>
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        const href = this.getAttribute('href');
+        if (href !== '#') {
+          e.preventDefault();
+          const target = document.querySelector(href);
+          if (target) {
+            const headerOffset = 112; 
+            const elementPosition = target.getBoundingClientRect().top;
+            const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+            
+            window.scrollTo({
+              top: offsetPosition,
+              behavior: 'smooth'
+            });
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>
+
+<style is:global>
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    margin: 0;
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: #f1f1f1;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: #667972;
+    border-radius: 5px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: #4A4336;
+  }
+  
+
+  ::selection {
+    background: #aec9b2;
+    color: #151717;
+  }
+  
+
+  *:focus-visible {
+    outline: 2px solid #667972;
+    outline-offset: 2px;
+  }
+  
+
+  img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+  
+
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+  
+
+  button {
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-family: inherit;
+  }
+</style>

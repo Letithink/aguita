@@ -1,0 +1,77 @@
+---
+
+import SpecialProjectCard from './SpecialProjectCard.astro';
+
+interface Project {
+  title: string;
+  description: string;
+  imageSrc: string;
+  imageAlt?: string;
+  href: string;
+  date?: string;
+  category?: string;
+}
+
+interface Props {
+  projects: Project[];
+  title?: string;
+  subtitle?: string;
+}
+
+const { 
+  projects,
+  title = "Proyectos especiales",
+  subtitle = "Descubre nuestros proyectos más destacados" 
+} = Astro.props;
+---
+
+<section class="special-projects-section py-16 md:py-24 bg-gray-50">
+  <div class="container">
+
+    <div class="text-center mb-12 md:mb-16">
+      <span class="inline-block bg-indigo-100 text-indigo-800 px-4 py-1 rounded-full text-sm font-semibold mb-4">
+        ACTUALIDAD
+      </span>
+      <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+        {title}
+      </h2>
+      {subtitle && (
+        <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+          {subtitle}
+        </p>
+      )}
+    </div>
+
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 md:gap-12 max-w-7xl mx-auto">
+      {projects.map((project, index) => (
+        <div class="flex justify-center" data-aos="fade-up" data-aos-delay={index * 100}>
+          <SpecialProjectCard {...project} />
+        </div>
+      ))}
+    </div>
+
+
+    <div class="text-center mt-12 md:mt-16">
+      <a 
+        href="/noticias" 
+        class="inline-flex items-center gap-2 text-indigo-600 font-semibold text-lg hover:text-indigo-800 transition-colors group"
+      >
+        Ver todas las noticias
+        <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  @media (min-width: 1024px) {
+    .special-projects-section .container {
+      max-width: 1680px;
+      padding-left: 2rem;
+      padding-right: 2rem;
+    }
+  }
+</style>

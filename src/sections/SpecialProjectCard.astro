@@ -1,0 +1,101 @@
+---
+
+import { Image } from 'astro:assets';
+
+interface Props {
+  title: string;
+  description: string;
+  imageSrc: string;
+  imageAlt?: string;
+  href: string;
+  date?: string;
+  category?: string;
+}
+
+const { 
+  title, 
+  description, 
+  imageSrc, 
+  imageAlt = title,
+  href,
+  date,
+  category 
+} = Astro.props;
+---
+
+<a 
+  href={href}
+  class="special-project__wrapper is-link group flex flex-col md:flex-row relative h-[538px] md:h-auto md:min-h-[538px] w-full max-w-[540px] overflow-hidden bg-white hover:shadow-xl transition-all duration-300"
+  rel="noopener"
+>
+
+  <figure class="size-full special-project__figure relative flex-1 min-h-[320px] md:min-h-0 md:h-full overflow-hidden">
+    <Image
+      src={imageSrc}
+      alt={imageAlt}
+      width={1110}
+      height={788}
+      class="size-full object-cover group-hover:scale-105 transition-transform duration-500"
+      loading="lazy"
+      decoding="async"
+    />
+    
+
+    <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+    
+
+    {category && (
+      <div class="absolute top-4 left-4">
+        <span class="bg-indigo-600 text-white px-3 py-1 text-xs font-semibold rounded-full">
+          {category}
+        </span>
+      </div>
+    )}
+  </figure>
+
+
+  <div class="special-project__content flex flex-col justify-end p-6 md:p-8 bg-gradient-to-b from-white via-white to-gray-50 min-h-[320px] md:min-h-0 md:h-[320px] w-full">
+
+    {date && (
+      <div class="text-sm text-gray-500 mb-2 font-medium">
+        {date}
+      </div>
+    )}
+    
+
+    <h3 class="special-project__title text-2xl md:text-3xl font-bold text-gray-900 mb-4 group-hover:text-indigo-600 transition-colors duration-300 line-clamp-2">
+      {title}
+    </h3>
+    
+
+    <p class="special-project__description text-gray-600 text-base md:text-lg leading-relaxed line-clamp-3">
+      {description}
+    </p>
+    
+
+    <div class="mt-6 pt-4 border-t border-gray-200 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+      <span class="text-indigo-600 font-semibold flex items-center gap-2">
+        Leer más
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+        </svg>
+      </span>
+    </div>
+  </div>
+</a>
+
+<style>
+  .line-clamp-2 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+  
+  .line-clamp-3 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+</style>
