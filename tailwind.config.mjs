@@ -5,34 +5,33 @@ export default {
     extend: {
       colors: {
         primary: {
-          DEFAULT: '#667972',
-          dark: '#4A4336',
-          light: '#aec9b2',
+          50: '#eff6ff',
+          100: '#dbeafe',
+          200: '#bfdbfe',
+          300: '#93c5fd',
+          400: '#60a5fa',
+          500: '#3b82f6',
+          600: '#2563eb',
+          700: '#1d4ed8',
+          800: '#1e40af',
+          900: '#1e3a8a',
         },
-        secondary: {
-          DEFAULT: '#151717',
-          muted: '#8A8783',
-        },
-        background: {
-          DEFAULT: '#F5FAF8',
-          soft: '#D9E0DA',
-        },
-        neutral: {
-          dark: '#151717',
-          mid: '#8A8783',
-          light: '#F5FAF8',
-        },
+        indra: {
+          blue: '#1e3a8a',
+          dark: '#0f172a',
+          light: '#3b82f6',
+        }
       },
       fontFamily: {
-        sans: [
-          'Inter',
-          'Helvetica Neue',
-          'Arial',
-          'system-ui',
-          'sans-serif',
-        ],
+        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+      },
+      container: {
+        center: true,
+        padding: '1rem',
       },
     },
   },
-  plugins: [],
+  plugins: [
+    require('@tailwindcss/typography'),
+  ],
 }
