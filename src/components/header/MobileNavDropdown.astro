@@ -1,0 +1,43 @@
+---
+
+import NavLink from "./NavLink.astro";
+import type { HeaderDropdownItem } from "../../config/headerData.json.ts";
+
+interface Props {
+  navItem: HeaderDropdownItem;
+}
+
+const { navItem } = Astro.props;
+---
+
+<div class="mobile-dropdown">
+  <button class="mobile-dropdown-toggle w-full text-left py-2 px-4 hover:bg-gray-50 rounded flex justify-between items-center">
+    <span>{navItem.text}</span>
+    <svg class="w-4 h-4 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+    </svg>
+  </button>
+  
+  <div class="mobile-dropdown-content hidden pl-4 mt-2 space-y-1">
+    {navItem.dropdown.map((item) => (
+      <NavLink 
+        navItem={item} 
+        class="block py-2 px-4 text-sm hover:bg-gray-50 rounded"
+      />
+    ))}
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.mobile-dropdown-toggle').forEach(button => {
+      button.addEventListener('click', () => {
+        const content = button.nextElementSibling;
+        const icon = button.querySelector('svg');
+        
+        content.classList.toggle('hidden');
+        icon.classList.toggle('rotate-180');
+      });
+    });
+  });
+</script>

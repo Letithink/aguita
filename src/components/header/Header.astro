@@ -1,0 +1,94 @@
+---
+
+import headerData from "../../config/headerData.json.ts";
+import NavLink from "./NavLink.astro";
+import MobileNav from "./MobileNav.astro";
+
+interface Props {
+  transparent?: boolean;
+}
+
+const { transparent = false } = Astro.props;
+---
+
+<header 
+  id="main-header" 
+  class="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
+  class:list={{
+    'header-transparent': transparent,
+    'text-white': transparent
+  }}
+  data-transparent={transparent}
+>
+
+  <div class="bg-indigo-900 text-white py-1 px-4 text-sm">
+    <div class="container flex items-center justify-between">
+      <div class="flex items-center gap-4">
+        <span class="font-medium">Indra Group</span>
+        <span class="hidden md:inline">|</span>
+        <div class="hidden md:flex gap-4">
+          <span>Defence</span>
+          <span>Air Traffic</span>
+          <span>Space</span>
+          <span>Mobility</span>
+          <span>IndraMind</span>
+          <span>Minsait</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 font-medium">
+        <span class="text-green-300">54,50 €</span>
+        <span class="text-green-300">+1,21%</span>
+        <span class="text-gray-300">|</span>
+        <span>ES ▼</span>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="bg-white py-4 transition-all duration-300">
+    <div class="container flex items-center justify-between">
+
+      <a href="/" class="flex items-center gap-2">
+        <div class="text-2xl font-bold text-indigo-900">INDRA</div>
+        <div class="text-sm font-semibold text-gray-600">GROUP</div>
+      </a>
+
+
+      <nav class="hidden lg:flex items-center gap-6">
+        {headerData.map((item) => (
+          <>
+            {"dropdown" in item ? (
+              <div class="relative group">
+                <button class="px-3 py-2 text-sm font-medium text-gray-700 hover:text-indigo-600 transition-colors flex items-center gap-1">
+                  {item.text}
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </button>
+                <div class="absolute top-full left-0 mt-2 w-48 bg-white shadow-lg rounded-md py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+                  {item.dropdown.map((dropdownItem) => (
+                    <a 
+                      href={dropdownItem.link}
+                      target={dropdownItem.newTab ? "_blank" : "_self"}
+                      rel={dropdownItem.newTab ? "noopener noreferrer" : ""}
+                      class="block px-4 py-2 text-sm text-gray-700 hover:bg-indigo-50 hover:text-indigo-600 transition-colors"
+                    >
+                      {dropdownItem.text}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            ) : (
+              <NavLink navItem={item} />
+            )}
+          </>
+        ))}
+      </nav>
+
+
+      <div class="lg:hidden">
+        <MobileNav />
+      </div>
+    </div>
+  </div>
+</header>

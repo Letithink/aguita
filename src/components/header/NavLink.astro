@@ -1,0 +1,20 @@
+---
+
+import type { HeaderLinkItem } from  "../../config/headerData.json.ts";
+
+interface Props {
+  navItem: HeaderLinkItem;
+  class?: string;
+}
+
+const { navItem, class: className } = Astro.props;
+---
+
+<a
+  href={navItem.link}
+  target={navItem.newTab ? "_blank" : "_self"}
+  rel={navItem.newTab ? "noopener noreferrer" : ""}
+  class={`px-3 py-2 text-sm font-medium text-gray-700 hover:text-indigo-600 transition-colors ${className}`}
+>
+  {navItem.text}
+</a>

@@ -1,0 +1,44 @@
+---
+// src/components/sections/Hero.astro
+interface Props {
+  title?: string;
+  subtitle?: string;
+  buttonText?: string;
+  backgroundImage?: string;
+}
+
+const {
+  title = "Technology for the Future",
+  subtitle = "Driving digital transformation worldwide",
+  buttonText = "Discover More",
+  backgroundImage = "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1920&q=80"
+} = Astro.props;
+---
+
+<section class="relative min-h-screen flex items-center justify-center overflow-hidden">
+  <img 
+    src={backgroundImage} 
+    alt="Technology background" 
+    class="absolute inset-0 w-full h-full object-cover"
+    loading="eager"
+  />
+  <div class="absolute inset-0 bg-gradient-to-br from-indigo-900/80 via-blue-900/70 to-gray-900/80"></div>
+  
+  <div class="container relative z-10 text-center text-white">
+    <h1 class="text-5xl md:text-7xl font-bold mb-6">
+      {title}
+    </h1>
+    <p class="text-xl md:text-2xl mb-8 text-gray-200">
+      {subtitle}
+    </p>
+    <button class="btn btn-primary text-lg px-8 py-3 hover:scale-105 transition-transform">
+      {buttonText}
+    </button>
+  </div>
+  
+  <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+    <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+    </svg>
+  </div>
+</section>
