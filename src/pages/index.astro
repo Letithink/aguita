@@ -1,0 +1,137 @@
+---
+
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SpecialProjectsGrid from '../components/sections/SpecialProjectsGrid.astro';
+
+
+const specialProjects = [
+  {
+    title: "Indra Group en la red de transporte público de Londres",
+    description: "TfL ha adjudicado a Indra Group el proyecto para gestionar los sistemas de ticketing y control de acceso en toda la red de transporte público de Londres por un importe cerca de 1.000 millones de euros.",
+    imageSrc: "https://images.unsplash.com/photo-1569336415967-ec2e7d0136e2?w=1110&h=788&fit=crop",
+    href: "/noticias/indra-group-london-transport",
+    date: "06 Enero 2026",
+    category: "Movilidad"
+  },
+  {
+    title: "Indra Group sustituirá los radares de la FAA (EE.UU.)",
+    description: "La Administración Federal de Aviación (FAA) le ha adjudicado un contrato de 342 millones de dólares para la fabricación de radares de vigilancia del tráfico aéreo de próxima generación.",
+    imageSrc: "https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=1110&h=788&fit=crop",
+    href: "/noticias/indra-group-faa-radars",
+    date: "06 Enero 2026",
+    category: "Defensa"
+  },
+  {
+    title: "Zelenski visita Indra Group para conocer nuestras tecnologías de defensa",
+    description: "El presidente de Ucrania conoció de primera mano nuestros radares avanzados, sistemas de defensa aérea y antidrón, entre otros.",
+    imageSrc: "https://images.unsplash.com/photo-1581092580497-e0d4cb184827?w=1110&h=788&fit=crop",
+    href: "/noticias/zelenski-visita-indra",
+    date: "05 Enero 2026",
+    category: "Defensa"
+  }
+];
+---
+
+<BaseLayout 
+  title="Indra - Technology for the Future"
+  description="Global technology and consulting leader driving digital transformation"
+  transparentHeader={true}
+>
+
+  <section class="relative min-h-screen flex items-center justify-center overflow-hidden">
+
+    <img 
+      src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1920&q=80" 
+      alt="Technology background" 
+      class="absolute inset-0 w-full h-full object-cover"
+      loading="eager"
+    />
+
+    <div class="absolute inset-0 bg-gradient-to-br from-indigo-900/80 via-blue-900/70 to-gray-900/80"></div>
+    
+    <div class="container relative z-10 text-center text-white">
+      <h1 class="text-5xl md:text-7xl font-bold mb-6">
+        Technology for the Future
+      </h1>
+      <p class="text-xl md:text-2xl mb-8 text-gray-200">
+        Driving digital transformation worldwide
+      </p>
+      <button class="btn btn-primary text-lg px-8 py-3 hover:scale-105 transition-transform">
+        Discover More
+      </button>
+    </div>
+    
+
+    <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+      <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+      </svg>
+    </div>
+  </section>
+
+  <SpecialProjectsGrid 
+    title="Technology for the Future"
+    subtitle="Descubre nuestros proyectos más innovadores y cómo estamos transformando industrias clave a nivel mundial."
+    projects={specialProjects}
+  />
+  
+
+
+  <section class="py-16 md:py-24 bg-white">
+    <div class="container">
+      <div class="max-w-3xl mx-auto text-center">
+        <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+          Líderes en Transformación Digital
+        </h2>
+        <p class="text-xl text-gray-600 mb-8">
+          Indra Group es una empresa global de tecnología y consultoría que impulsa la transformación digital en más de 140 países. Nuestras soluciones innovadoras impactan en sectores clave como defensa, transporte, energía y finanzas.
+        </p>
+        <a href="/sobre-el-grupo" class="btn btn-outline text-lg px-8 py-3">
+          Conocer más sobre Indra
+        </a>
+      </div>
+    </div>
+  </section>
+  
+
+  <section class="py-16 bg-gray-50">
+    <div class="container">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div class="text-center">
+          <div class="text-5xl font-bold text-indigo-600 mb-2">140+</div>
+          <div class="text-gray-600">Países</div>
+        </div>
+        <div class="text-center">
+          <div class="text-5xl font-bold text-indigo-600 mb-2">56K</div>
+          <div class="text-gray-600">Empleados</div>
+        </div>
+        <div class="text-center">
+          <div class="text-5xl font-bold text-indigo-600 mb-2">€4.3B</div>
+          <div class="text-gray-600">Ingresos</div>
+        </div>
+        <div class="text-center">
+          <div class="text-5xl font-bold text-indigo-600 mb-2">40+</div>
+          <div class="text-gray-600">Años de experiencia</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+
+  @keyframes fade-in-up {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .animate-fade-in-up {
+    animation: fade-in-up 0.8s ease-out forwards;
+  }
+</style>
