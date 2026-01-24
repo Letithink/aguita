@@ -1,0 +1,152 @@
+---
+// src/layouts/IndraGroupLayout.astro
+import Layout from './Layout.astro';
+import Header from '../components/header/Header.astro';
+import Footer from '../components/footer/Footer.astro';
+
+interface Props {
+  title?: string;
+  subtitle?: string;
+  tagline?: string;
+  showHero?: boolean;
+  breadcrumb?: Array<{ text: string; href: string }>;
+  showSidebar?: boolean;
+  sidebarTitle?: string;
+  sidebarLinks?: Array<{ text: string; href: string }>;
+}
+
+const {
+  title,
+  subtitle,
+  tagline = "Tech for the future",
+  showHero = true,
+  breadcrumb = [],
+  showSidebar = false,
+  sidebarTitle = "Secciones",
+  sidebarLinks = [],
+} = Astro.props;
+---
+
+<Layout noHeader={true} noFooter={true}>
+  <!-- Header mejorado -->
+  <Header />
+
+  <main class="min-h-screen">
+    <!-- Hero con breadcrumb como en la imagen -->
+    {showHero && (
+      <section class="bg-gradient-to-b from-gray-50 to-white dark:from-gray-900 dark:to-gray-800">
+        <div class="max-w-7xl mx-auto px-4 md:px-8 py-8 md:py-12">
+          <!-- Breadcrumb -->
+          {breadcrumb.length > 0 && (
+            <nav class="mb-6" aria-label="Breadcrumb">
+              <ol class="flex items-center space-x-2 text-sm text-gray-600 dark:text-gray-400">
+                {breadcrumb.map((item, index) => (
+                  <li key={index} class="flex items-center">
+                    {index > 0 && (
+                      <svg class="w-4 h-4 mx-2" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" />
+                      </svg>
+                    )}
+                    {item.href ? (
+                      <a href={item.href} class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+                        {item.text}
+                      </a>
+                    ) : (
+                      <span class="text-gray-900 dark:text-white font-medium">{item.text}</span>
+                    )}
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          )}
+
+          <!-- Tagline/Título superior -->
+          {tagline && (
+            <div class="mb-4">
+              <span class="inline-block px-3 py-1 bg-indigo-100 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300 text-sm font-semibold rounded-full">
+                {tagline}
+              </span>
+            </div>
+          )}
+
+          <!-- Título principal -->
+          {title && (
+            <h1 class="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-4 tracking-tight">
+              {title}
+            </h1>
+          )}
+
+          <!-- Subtítulo -->
+          {subtitle && (
+            <p class="text-lg md:text-xl text-gray-600 dark:text-gray-300 max-w-3xl">
+              {subtitle}
+            </p>
+          )}
+        </div>
+      </section>
+    )}
+
+    <!-- Contenido con/sin sidebar -->
+    <div class="max-w-7xl mx-auto px-4 md:px-8 py-8 md:py-12">
+      <div class={`${showSidebar ? 'lg:flex lg:gap-12' : ''}`}>
+        <!-- Contenido principal -->
+        <div class={`${showSidebar ? 'lg:w-3/4' : 'w-full'}`}>
+          <div class="prose prose-lg dark:prose-invert max-w-none">
+            <slot />
+          </div>
+        </div>
+
+        <!-- Sidebar (opcional) -->
+        {showSidebar && (
+          <aside class="lg:w-1/4 mt-8 lg:mt-0">
+            <div class="sticky top-24">
+              <div class="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-sm border border-gray-200 dark:border-gray-700">
+                <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-4 pb-3 border-b border-gray-200 dark:border-gray-700">
+                  {sidebarTitle}
+                </h3>
+                <ul class="space-y-2">
+                  {sidebarLinks.length > 0 ? (
+                    sidebarLinks.map((link, index) => (
+                      <li key={index}>
+                        <a 
+                          href={link.href} 
+                          class="flex items-center text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 p-2 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors"
+                        >
+                          {link.text}
+                        </a>
+                      </li>
+                    ))
+                  ) : (
+                    <slot name="sidebar" />
+                  )}
+                </ul>
+              </div>
+            </div>
+          </aside>
+        )}
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <Footer />
+</Layout>
+
+<style>
+  /* Estilos de la página */
+  .prose {
+    @apply max-w-none;
+  }
+  
+  .prose h2 {
+    @apply text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mt-8 mb-6 pb-3 border-b border-gray-200 dark:border-gray-700;
+  }
+  
+  .prose h3 {
+    @apply text-xl md:text-2xl font-bold text-gray-900 dark:text-white mt-6 mb-4;
+  }
+  
+  .prose p {
+    @apply text-gray-700 dark:text-gray-300 mb-4 leading-relaxed;
+  }
+</style>

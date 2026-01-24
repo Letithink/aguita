@@ -1,0 +1,110 @@
+---
+// src/layouts/IndraPageLayout.astro
+import BaseLayout from './BaseLayout.astro';
+import Header from '../components/header/Header.astro';
+
+interface Props {
+  title?: string;
+  subtitle?: string;
+  tagline?: string;
+  showSidebar?: boolean;
+  showBreadcrumb?: boolean;
+  heroImage?: {
+    src: string;
+    alt: string;
+  };
+}
+
+const {
+  title,
+  subtitle,
+  tagline,
+  showSidebar = false,
+  showBreadcrumb = true,
+  heroImage,
+} = Astro.props;
+---
+
+<BaseLayout>
+  <!-- Header (usando tu componente existente) -->
+  <slot name="header">
+    <Header />
+  </slot>
+
+  <main class="min-h-screen">
+    <!-- Hero Section -->
+    {title && (
+      <section class="relative bg-gradient-to-r from-indigo-900 to-blue-900 dark:from-gray-900 dark:to-gray-800 text-white overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 md:px-8 py-12 md:py-20">
+          {showBreadcrumb && (
+            <nav class="mb-6" aria-label="Breadcrumb">
+              <ol class="flex items-center space-x-2 text-sm">
+                <li>
+                  <a href="/" class="text-blue-200 hover:text-white transition-colors">Inicio</a>
+                </li>
+                <li class="flex items-center">
+                  <svg class="w-4 h-4 text-blue-300 mx-1" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" />
+                  </svg>
+                  <span class="text-white font-medium">{title}</span>
+                </li>
+              </ol>
+            </nav>
+          )}
+
+          <div class="flex flex-col lg:flex-row items-center justify-between gap-8">
+            <div class="lg:w-1/2">
+              {tagline && (
+                <div class="inline-flex items-center px-4 py-2 bg-white/10 backdrop-blur-sm rounded-full mb-4">
+                  <span class="text-sm font-semibold tracking-wide">{tagline}</span>
+                </div>
+              )}
+              
+              {title && (
+                <h1 class="text-3xl md:text-4xl lg:text-5xl font-bold mb-4 tracking-tight">
+                  {title}
+                </h1>
+              )}
+              
+              {subtitle && (
+                <p class="text-lg md:text-xl text-blue-100 max-w-2xl">
+                  {subtitle}
+                </p>
+              )}
+            </div>
+
+            {heroImage && (
+              <div class="lg:w-1/2">
+                <div class="relative">
+                  <img
+                    src={heroImage.src}
+                    alt={heroImage.alt}
+                    class="rounded-xl shadow-2xl w-full h-auto max-h-96 object-cover"
+                    loading="eager"
+                  />
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <!-- Contenido principal -->
+    <div class="max-w-7xl mx-auto px-4 md:px-8 py-8 md:py-12">
+      <div class={`${showSidebar ? 'lg:flex lg:gap-8' : ''}`}>
+        <div class={`${showSidebar ? 'lg:w-3/4' : 'w-full'}`}>
+          <slot />
+        </div>
+
+        {showSidebar && (
+          <aside class="lg:w-1/4 mt-8 lg:mt-0">
+            <slot name="sidebar" />
+          </aside>
+        )}
+      </div>
+    </div>
+  </main>
+
+  </main>
+</BaseLayout>

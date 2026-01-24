@@ -1,0 +1,60 @@
+/* src/styles/indra-global.css */
+@layer components {
+  /* Estilos para el nuevo header */
+  .indra-header {
+    @apply shadow-sm;
+  }
+  
+  /* Estilos de navegación */
+  .indra-nav-link {
+    @apply px-4 py-2 text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 font-medium transition-colors relative;
+  }
+  
+  .indra-nav-link.active {
+    @apply text-indigo-600 dark:text-indigo-400;
+  }
+  
+  .indra-nav-link.active::after {
+    content: '';
+    @apply absolute bottom-0 left-1/2 transform -translate-x-1/2 w-8 h-0.5 bg-indigo-600 dark:bg-indigo-400 rounded-full;
+  }
+  
+  /* Estilos de sidebar */
+  .indra-sidebar-link {
+    @apply flex items-center justify-between p-3 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors;
+  }
+  
+  .indra-sidebar-link.active {
+    @apply bg-indigo-50 dark:bg-indigo-900/20 text-indigo-600 dark:text-indigo-400;
+  }
+  
+  /* Estilos de cards */
+  .indra-service-card {
+    @apply bg-white dark:bg-gray-800 rounded-xl p-6 shadow-sm hover:shadow-md border border-gray-200 dark:border-gray-700 transition-all duration-300;
+  }
+  
+  /* Estilos de breadcrumb */
+  .indra-breadcrumb {
+    @apply inline-flex items-center text-sm text-gray-600 dark:text-gray-400;
+  }
+  
+  .indra-breadcrumb-separator {
+    @apply mx-2 text-gray-400;
+  }
+}
+
+/* Animaciones */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.5s ease-out;
+}

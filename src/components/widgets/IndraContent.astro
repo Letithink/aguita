@@ -1,0 +1,172 @@
+---
+// src/components/widgets/IndraContent.astro
+// Adaptado a tu estructura de proyecto
+
+// Nota: Ajusta estas importaciones según tu configuración actual
+const {
+  title,
+  subtitle,
+  tagline,
+  content,
+  callToAction,
+  items = [],
+  columns = 2,
+  image,
+  isReversed = false,
+  isAfterContent = false,
+  showImpactBadge = false,
+  impactTitle = "Impacto Sostenible",
+  impactDescription = "Inspirados por los Objetivos de Desarrollo Sostenible, nos hemos impuesto cuatro compromisos claros de responsabilidad medioambiental, social y de buen gobierno.",
+  id,
+  isDark = false,
+  classes = {},
+  bg,
+} = Astro.props;
+---
+
+<section 
+  id={id} 
+  class={`
+    relative mx-auto max-w-7xl px-4 md:px-8 
+    ${isAfterContent ? 'pt-0 md:pt-0 lg:pt-0' : 'py-12 md:py-16 lg:py-20'}
+    ${isDark ? 'dark bg-gray-900 text-white' : 'bg-white text-gray-900'}
+    ${classes?.container || ''}
+  `}
+>
+  {bg && <div class="absolute inset-0 -z-10" set:html={bg} />}
+  
+  <!-- Encabezado -->
+  <div class="text-center mb-12 md:mb-16">
+    {tagline && (
+      <div class="inline-block mb-4">
+        <span class="inline-flex items-center px-4 py-2 rounded-full bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-300 text-sm font-semibold">
+          {tagline}
+        </span>
+      </div>
+    )}
+    
+    {title && (
+      <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold mb-4 tracking-tight">
+        <span set:html={title} />
+      </h2>
+    )}
+    
+    {subtitle && (
+      <p class="text-lg md:text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
+        <span set:html={subtitle} />
+      </p>
+    )}
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 md:px-8">
+    <div class={`md:flex ${isReversed ? 'md:flex-row-reverse' : ''} md:gap-12 lg:gap-16 items-start`}>
+      <!-- Columna de texto -->
+      <div class="md:basis-1/2">
+        {content && (
+          <div class="mb-8">
+            <div 
+              class="prose prose-lg dark:prose-invert max-w-none text-gray-700 dark:text-gray-300" 
+              set:html={content} 
+            />
+          </div>
+        )}
+
+        <!-- Grid de items -->
+        {items && items.length > 0 && (
+          <div class="mb-10">
+            <div class={`
+              grid mx-auto gap-6 md:gap-8
+              ${columns === 4 ? 'lg:grid-cols-4 md:grid-cols-3 sm:grid-cols-2' : ''}
+              ${columns === 3 ? 'lg:grid-cols-3 sm:grid-cols-2' : ''}
+              ${columns === 2 ? 'sm:grid-cols-2' : ''}
+              ${columns === 1 ? '' : ''}
+            `}>
+              {items.map((item, index) => (
+                <div 
+                  key={index}
+                  class="flex flex-row max-w-md bg-white dark:bg-gray-800 rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow duration-200"
+                >
+                  {item.icon && (
+                    <div class="flex justify-center mr-4">
+                      <div class="h-10 w-10 rounded-full bg-indigo-100 dark:bg-indigo-900/50 text-indigo-600 dark:text-indigo-300 p-2 flex items-center justify-center">
+                        <!-- Icono - necesitarías astro-icon o similar -->
+                        <span class="text-lg">{item.icon}</span>
+                      </div>
+                    </div>
+                  )}
+                  <div class="mt-0.5">
+                    {item.title && (
+                      <h3 class="text-lg font-semibold text-indigo-600 dark:text-indigo-400 mb-2">
+                        {item.title}
+                      </h3>
+                    )}
+                    {item.description && (
+                      <p class="text-gray-600 dark:text-gray-400 text-base leading-relaxed">
+                        {item.description}
+                      </p>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        <!-- Call to Action -->
+        {callToAction && (
+          <div class="mt-8">
+            <a
+              href={callToAction.href}
+              class="inline-flex items-center px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-lg transition-colors duration-200"
+              {...callToAction}
+            >
+              {callToAction.text}
+              <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </a>
+          </div>
+        )}
+
+        <!-- Badge de Impacto Sostenible -->
+        {showImpactBadge && (
+          <div class="mt-12 p-6 bg-gradient-to-r from-green-50 to-emerald-50 dark:from-gray-800 dark:to-gray-800 rounded-xl border border-green-100 dark:border-green-800/30">
+            <div class="flex items-start">
+              <div class="flex-shrink-0 mr-4">
+                <div class="h-12 w-12 rounded-full bg-green-100 dark:bg-green-900/50 flex items-center justify-center">
+                  <svg class="h-6 w-6 text-green-600 dark:text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </div>
+              </div>
+              <div>
+                <h4 class="text-lg font-semibold mb-2">{impactTitle}</h4>
+                <p class="text-gray-600 dark:text-gray-300">{impactDescription}</p>
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+
+      <!-- Columna de imagen -->
+      <div class="mt-10 md:mt-0 md:basis-1/2">
+        {image && (
+          <div class="relative">
+            {typeof image === 'string' ? (
+              <div set:html={image} />
+            ) : (
+              <div class="relative overflow-hidden rounded-2xl shadow-xl">
+                <img
+                  src={image.src}
+                  alt={image.alt || ''}
+                  class="w-full h-auto object-cover transform hover:scale-[1.02] transition-transform duration-500"
+                  loading="lazy"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-gray-900/10 to-transparent pointer-events-none"></div>
+              </div>
+            )}
+          </div>
+        )}
+      </div>
+    </div>
+  </div>
