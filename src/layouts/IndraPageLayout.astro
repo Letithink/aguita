@@ -32,7 +32,7 @@ const {
 const hasCustomHero = Astro.slots.has("hero");
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout title={title} description={description} noHeader={true} noFooter={true}>
   <!-- Header existente -->
   <Header />
 
