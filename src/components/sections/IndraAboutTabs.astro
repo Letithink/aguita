@@ -1,0 +1,497 @@
+---
+// src/components/sections/IndraAboutTabs.astro
+// Componente de navegación vertical con Scroll Spy y estilos específicos mejorados
+import WidgetWrapper from "../ui/WidgetWrapper.astro";
+
+const tabs = [
+  { id: 'huella', label: 'Huella global' },
+  { id: 'plan', label: 'Plan estratégico' },
+  { id: 'liderazgo', label: 'Liderazgo' },
+  { id: 'valores', label: 'Valores' },
+  { id: 'pilares', label: 'Pilares' },
+  { id: 'marcas', label: 'Marcas' },
+  { id: 'reconocimientos', label: 'Reconocimientos' },
+  { id: 'compliance', label: 'Compliance' }
+];
+const valores = [
+  {
+    title: 'Innovación',
+    description: 'Adoptamos las últimas tecnologías para ofrecer soluciones de vanguardia que transforman industrias.'
+  },
+  {
+    title: 'Excelencia',
+    description: 'Nos comprometemos con la calidad excepcional en cada proyecto, superando las expectativas de nuestros clientes.'
+  },
+  {
+    title: 'Integridad',
+    description: 'Actuamos con transparencia y ética en todas nuestras operaciones y relaciones comerciales.'
+  },
+  {
+    title: 'Colaboración',
+    description: 'Trabajamos en equipo con nuestros clientes y socios para alcanzar objetivos comunes.'
+  }
+];
+const pilaresList = [
+  {
+    category: 'Tecnologías transformadoras',
+    title: 'La espina dorsal de nuestro liderazgo',
+    description: 'Con una visión clara del futuro, impulsamos el desarrollo de tecnologías soberanas más inteligentes, colaborativas, conectadas y sostenibles. Nuestro compromiso con la innovación se articula en torno a cinco palancas estratégicas que nos permiten anticipar retos, generar valor y liderar la transformación.',
+    label: 'Tecnologías Transformadoras',
+    image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&h=600&fit=crop'
+  },
+  {
+    category: 'Sostenibilidad',
+    title: 'Cuidamos lo que hacemos y cómo lo hacemos',
+    description: 'Inspirados por los Objetivos de Desarrollo Sostenible, nos hemos impuesto cuatro compromisos claros de responsabilidad medioambiental, social y de buen gobierno, y velamos por su cumplimiento en todas nuestras decisiones estratégicas y operacionales.',
+    label: 'Impacto Sostenible',
+    image: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800&h=600&fit=crop'
+  }
+];
+---
+
+
+<WidgetWrapper id="nosotros" containerClass="!pb-0">
+    <!-- Navigation Tabs (Sticky) - MEJORADO -->
+    <div class="sticky top-20 z-30 bg-white/98 dark:bg-gray-900/98 backdrop-blur-md -mx-4 px-4 sm:mx-0 sm:px-0 mb-0 border-b border-gray-200 dark:border-gray-700 shadow-sm">
+      <nav class="flex overflow-x-auto gap-8 pb-px scrollbar-hide">
+        {tabs.map((tab) => (
+          <button
+            data-target={tab.id}
+            class="tab-link whitespace-nowrap pb-4 text-base font-normal transition-colors relative text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white"
+          >
+            {tab.label}
+            <div class="tab-indicator absolute bottom-0 left-0 right-0 h-0.5 bg-gray-900 dark:bg-white opacity-0 transition-opacity duration-200"></div>
+          </button>
+        ))}
+      </nav>
+    </div>
+    <!-- Content Sections (Stacked/Scroll Spy) - ESTANDARIZADO -->
+    <div class="divide-y divide-gray-100 dark:divide-gray-800">
+      
+      <!-- HUELLA GLOBAL -->
+      <div id="huella" class="content-section scroll-mt-32 py-16 md:py-24">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          <!-- Texto a la izquierda -->
+          <div class="space-y-6">
+            <h2 class="text-5xl font-light text-gray-900 dark:text-white mb-8">
+              Huella global
+            </h2>
+            <p class="text-lg text-gray-700 dark:text-gray-300 leading-relaxed">
+              Contamos con oficinas y centros tecnológicos en más de 49 países y 
+              con actividad comercial en más de 140 países.
+            </p>
+            <p class="text-lg text-gray-700 dark:text-gray-300 leading-relaxed">
+              Gracias a esta cobertura global, entendemos las necesidades locales, 
+              forjamos alianzas estratégicas y ofrecemos soluciones a medida con la 
+              cercanía de un socio local y la solidez de un líder internacional.
+            </p>
+          </div>
+          <!-- Imagen a la derecha -->
+          <div class="relative lg:order-last">
+            <img 
+              src="https://mgx-backend-cdn.metadl.com/generate/images/933627/2026-01-26/dac858b7-7d1c-472b-8258-f1bd27c61b1b.png" 
+              alt="Huella Global" 
+              class="w-full h-auto rounded-3xl shadow-lg"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </div>
+      <!-- PLAN ESTRATÉGICO -->
+      <div id="plan" class="content-section scroll-mt-32 py-16 md:py-24 bg-gray-50 dark:bg-gray-800/30">
+        <div class="space-y-12">
+          <div>
+            <h2 class="text-5xl font-light text-gray-900 dark:text-white mb-4">
+              Tecnología y determinación para liderar el futuro
+            </h2>
+          </div>
+          <!-- Timeline -->
+          <div class="relative py-12">
+            <div class="absolute top-1/2 left-0 right-0 h-px bg-gray-300 dark:bg-gray-600 -translate-y-1/2 hidden md:block"></div>
+            
+            <div class="relative flex flex-col md:flex-row justify-between items-center max-w-4xl mx-auto gap-8 md:gap-0">
+              <div class="flex flex-col items-center">
+                <div class="w-32 h-32 rounded-full border-2 border-gray-400 dark:border-gray-500 bg-white dark:bg-gray-800 flex flex-col items-center justify-center mb-4 relative z-10">
+                  <span class="text-sm font-medium text-gray-700 dark:text-gray-300">Focus</span>
+                  <span class="text-xs text-gray-500 dark:text-gray-400">'24-'26</span>
+                </div>
+                <span class="text-sm text-gray-600 dark:text-gray-400">2023</span>
+              </div>
+              <div class="flex flex-col items-center">
+                <div class="w-32 h-32 rounded-full border-2 border-gray-400 dark:border-gray-500 bg-white dark:bg-gray-800 flex flex-col items-center justify-center mb-4 relative z-10">
+                  <span class="text-sm font-medium text-gray-700 dark:text-gray-300">Scale-up</span>
+                  <span class="text-xs text-gray-500 dark:text-gray-400">'27-'30</span>
+                </div>
+                <span class="text-sm text-gray-600 dark:text-gray-400">2026</span>
+              </div>
+              <div class="flex flex-col items-center">
+                <div class="w-32 h-32 rounded-full border-2 border-gray-400 dark:border-gray-500 bg-white dark:bg-gray-800 flex flex-col items-center justify-center mb-4 relative z-10">
+                  <span class="text-sm font-medium text-gray-700 dark:text-gray-300">Lead</span>
+                  <span class="text-xs text-gray-500 dark:text-gray-400">'31-'35</span>
+                </div>
+                <span class="text-sm text-gray-600 dark:text-gray-400">2030</span>
+              </div>
+            </div>
+          </div>
+          <!-- Financial Table -->
+          <div class="overflow-x-auto">
+            <table class="w-full min-w-[600px]">
+              <thead>
+                <tr class="border-b border-gray-200 dark:border-gray-700">
+                  <th class="text-left py-4 px-4 text-sm font-medium text-gray-700 dark:text-gray-300"></th>
+                  <th class="text-center py-4 px-4 text-sm font-medium text-gray-700 dark:text-gray-300">2023</th>
+                  <th class="text-center py-4 px-4 text-sm font-medium text-gray-700 dark:text-gray-300">2026</th>
+                  <th class="text-center py-4 px-4 text-sm font-medium text-gray-700 dark:text-gray-300">2030</th>
+                </tr>
+              </thead>
+              <tbody class="text-gray-700 dark:text-gray-300">
+                <tr class="border-b border-gray-100 dark:border-gray-800">
+                  <td class="py-4 px-4 text-sm font-medium text-[#0f3460] dark:text-indigo-400">Revenue</td>
+                  <td class="py-4 px-4 text-center">€4.3 B</td>
+                  <td class="py-4 px-4 text-center">€6 B</td>
+                  <td class="py-4 px-4 text-center font-semibold">€10 B</td>
+                </tr>
+                <tr class="border-b border-gray-100 dark:border-gray-800">
+                  <td class="py-4 px-4 text-sm font-medium text-[#0f3460] dark:text-indigo-400">EBITDA</td>
+                  <td class="py-4 px-4 text-center">10.3%</td>
+                  <td class="py-4 px-4 text-center">&gt;12%</td>
+                  <td class="py-4 px-4 text-center font-semibold">&gt;14%</td>
+                </tr>
+                <tr class="border-b border-gray-100 dark:border-gray-800">
+                  <td class="py-4 px-4 text-sm font-medium text-[#0f3460] dark:text-indigo-400">EBIT</td>
+                  <td class="py-4 px-4 text-center">8.0%</td>
+                  <td class="py-4 px-4 text-center">10%</td>
+                  <td class="py-4 px-4 text-center font-semibold">12%</td>
+                </tr>
+                <tr>
+                  <td class="py-4 px-4 text-sm font-medium text-gray-400">FCF</td>
+                  <td class="py-4 px-4">
+                    <div class="bg-[#0f3460] dark:bg-indigo-900 text-white text-center py-3 px-4 rounded-lg text-sm">
+                      <div>€0.9 B</div>
+                      <div class="text-xs opacity-80">cumulative '24-'26</div>
+                    </div>
+                  </td>
+                  <td class="py-4 px-4">
+                    <div class="bg-[#0f3460] dark:bg-indigo-900 text-white text-center py-3 px-4 rounded-lg text-sm">
+                      <div>€2-2.5 B</div>
+                      <div class="text-xs opacity-80">cumulative '27-'30</div>
+                    </div>
+                  </td>
+                  <td class="py-4 px-4">
+                    <div class="bg-[#0f3460] dark:bg-indigo-900 text-white text-center py-3 px-4 rounded-lg text-sm font-semibold">
+                      <div>&gt;€3 B</div>
+                      <div class="text-xs opacity-80">'24-'30</div>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <!-- LIDERAZGO -->
+      <div id="liderazgo" class="content-section scroll-mt-32 py-16 md:py-24">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          <!-- Imagen a la izquierda -->
+          <div class="relative">
+            <img 
+              src="https://mgx-backend-cdn.metadl.com/generate/images/933627/2026-01-26/a03920e9-57a4-4780-97be-7097a2a45e07.png" 
+              alt="Liderazgo" 
+              class="w-full h-auto rounded-3xl shadow-lg grayscale"
+              loading="lazy"
+            />
+          </div>
+          <!-- Contenido a la derecha -->
+          <div class="space-y-8">
+            <h2 class="text-5xl font-light text-gray-900 dark:text-white">
+              Gobierno corporativo
+            </h2>
+            <div class="bg-[#0f3460] dark:bg-indigo-900 text-white p-8 rounded-3xl">
+              <h3 class="text-2xl font-normal mb-4">
+                Nuestros Órganos de Gobierno y Comité de Dirección
+              </h3>
+              <button class="text-white border-b-2 border-white pb-1 hover:opacity-80 transition-opacity">
+                Acceder
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- VALORES -->
+      <div id="valores" class="content-section scroll-mt-32 py-16 md:py-24 bg-gray-50 dark:bg-gray-800/30">
+        <div class="space-y-12">
+          <div>
+            <h2 class="text-5xl font-light text-gray-900 dark:text-white mb-6">
+              Nuestros Valores
+            </h2>
+            <p class="text-lg text-gray-700 dark:text-gray-300 leading-relaxed max-w-3xl">
+              Los valores que guían nuestro trabajo diario y definen nuestra cultura corporativa.
+            </p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {valores.map((valor) => (
+              <div class="space-y-3">
+                <h3 class="text-2xl font-normal text-gray-900 dark:text-white">{valor.title}</h3>
+                <p class="text-base text-gray-700 dark:text-gray-300 leading-relaxed">{valor.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+      <!-- PILARES -->
+      <div id="pilares" class="content-section scroll-mt-32 py-16 md:py-24">
+        <div class="space-y-16">
+          <div>
+            <h2 class="text-5xl font-light text-gray-900 dark:text-white mb-2">
+              Impulsamos el futuro
+            </h2>
+          </div>
+          
+          {pilaresList.map((pilar, index) => (
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
+              <!-- Alternar posición de imagen (zigzag) -->
+              <div class={`relative ${index % 2 === 0 ? 'lg:order-first' : 'lg:order-last'}`}>
+                <img 
+                  src={pilar.image}
+                  alt={pilar.title}
+                  class="w-full h-auto rounded-3xl shadow-lg object-cover"
+                  loading="lazy"
+                />
+              </div>
+              <!-- Content -->
+              <div class="space-y-6">
+                <div class="flex items-center gap-3">
+                  <div class="w-8 h-px bg-gray-400 dark:bg-gray-600"></div>
+                  <span class="text-sm text-gray-600 dark:text-gray-300">{pilar.category}</span>
+                </div>
+                <h3 class="text-3xl md:text-4xl font-normal text-[#1a3a52] dark:text-indigo-200 leading-tight">
+                  {pilar.title}
+                </h3>
+                <p class="text-base text-gray-700 dark:text-gray-300 leading-relaxed">
+                  {pilar.description}
+                </p>
+                <div class="inline-block bg-gray-100 dark:bg-gray-800 px-6 py-3 rounded-lg">
+                  <span class="text-sm font-medium text-gray-900 dark:text-white">{pilar.label}</span>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+      <!-- MARCAS -->
+      <div id="marcas" class="content-section scroll-mt-32 py-16 md:py-24 bg-[#e8e5df] dark:bg-gray-800/50">
+        <div class="max-w-7xl mx-auto">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+            <!-- Left Content -->
+            <div class="space-y-8">
+              <h2 class="text-5xl font-light text-gray-900 dark:text-white leading-tight mb-8">
+                Un grupo conectado por la tecnología y el propósito
+              </h2>
+              <div class="space-y-6">
+                <p class="text-base text-gray-800 dark:text-gray-300 leading-relaxed">
+                  Indra Group es un holding de empresas que operan con autonomía, pero comparten una misma 
+                  misión: impulsar cada día un futuro más seguro, conectado y sostenible para todos.
+                </p>
+                <p class="text-base text-gray-800 dark:text-gray-300 leading-relaxed">
+                  A través de nuestras marcas principales, <span class="font-semibold">Indra</span> —compañía referente a nivel global en los sectores 
+                  de Defensa, Tráfico Aéreo y Movilidad— y <span class="font-semibold">Minsait</span> —empresa especializada y referencia mundial en 
+                  transformación digital y consultoría TI— conectamos capacidades, talento y tecnología para generar 
+                  impacto real en sectores clave de la sociedad.
+                </p>
+              </div>
+            </div>
+            <!-- Right Brand Cards -->
+            <div class="flex flex-col gap-4">
+              <!-- INDRA GROUP Card -->
+              <div class="bg-[#0a3d5c] text-white p-12 rounded-3xl flex items-center justify-center min-h-[200px]">
+                <div class="text-center">
+                  <div class="text-4xl font-light tracking-[0.2em]">INDRA</div>
+                  <div class="text-xs font-light tracking-[0.4em] mt-2">GROUP</div>
+                </div>
+              </div>
+              <!-- INDRA and MINSAIT Cards -->
+              <div class="grid grid-cols-2 gap-4">
+                <div class="bg-[#0d5570] text-white p-8 rounded-3xl flex items-center justify-center min-h-[200px]">
+                   <div class="text-2xl font-light tracking-[0.2em]">INDRA</div>
+                </div>
+                <div class="bg-[#5a2d47] text-white p-8 rounded-3xl flex items-center justify-center min-h-[200px]">
+                   <div class="text-2xl font-light tracking-[0.2em]">MINSAIT</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- RECONOCIMIENTOS -->
+      <div id="reconocimientos" class="content-section scroll-mt-32 py-16 md:py-24">
+        <div class="mb-12">
+          <h2 class="text-5xl font-light text-gray-900 dark:text-white mb-6">
+            Resultados que avalan nuestra trayectoria
+          </h2>
+        </div>
+        <!-- Reconocimientos Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Reconocimiento 1: Dow Jones -->
+          <div class="space-y-4">
+            <div class="bg-gray-100 dark:bg-gray-800 rounded-3xl p-8 flex items-center justify-center min-h-[300px]">
+              <img 
+                src="https://www.indragroup.com/cms-content/2025/07/LOGOS_DowJones-1-1536x1120.jpg"
+                alt="Dow Jones Sustainability Index"
+                class="w-full h-auto object-contain max-h-[250px]"
+                loading="lazy"
+              />
+            </div>
+            <div class="space-y-2">
+              <h3 class="text-lg font-medium text-gray-900 dark:text-white">
+                The Sustainability Yearbook 2025
+              </h3>
+              <p class="text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
+                Una de las compañías más sostenibles del mundo y líder en el sector tecnológico
+              </p>
+            </div>
+          </div>
+          <!-- Reconocimiento 2: Ecovadis -->
+          <div class="space-y-4">
+            <div class="bg-gray-100 dark:bg-gray-800 rounded-3xl p-8 flex items-center justify-center min-h-[300px]">
+              <img 
+                src="https://www.indragroup.com/cms-content/2025/07/LOGOS_ecovadis-2-1536x1120.jpg"
+                alt="Ecovadis Platinum Rating"
+                class="w-full h-auto object-contain max-h-[250px]"
+                loading="lazy"
+              />
+            </div>
+            <div class="space-y-2">
+              <h3 class="text-lg font-medium text-gray-900 dark:text-white">
+                Ecovadis
+              </h3>
+              <p class="text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
+                Contamos con la máxima calificación que otorga esta plataforma
+              </p>
+            </div>
+          </div>
+          <!-- Reconocimiento 3: Top Employer -->
+          <div class="space-y-4">
+            <div class="bg-gray-100 dark:bg-gray-800 rounded-3xl p-8 flex items-center justify-center min-h-[300px]">
+              <img 
+                src="https://www.indragroup.com/cms-content/2025/07/LOGOS_TopEmployer-2-1536x1120.jpg"
+                alt="Top Employer Spain 2025"
+                class="w-full h-auto object-contain max-h-[250px]"
+                loading="lazy"
+              />
+            </div>
+            <div class="space-y-2">
+              <h3 class="text-lg font-medium text-gray-900 dark:text-white">
+                Top Employer Spain
+              </h3>
+              <p class="text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
+                Séptimo año consecutivo como una de las mejores empresas para trabajar en España
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- COMPLIANCE -->
+      <div id="compliance" class="content-section scroll-mt-32 py-16 md:py-24 bg-gray-50 dark:bg-gray-800/30">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          <!-- Imagen a la izquierda -->
+          <div class="relative">
+            <img 
+              src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=800&h=600&fit=crop" 
+              alt="Compliance" 
+              class="w-full h-auto rounded-3xl shadow-lg object-cover"
+              loading="lazy"
+            />
+          </div>
+          <!-- Contenido a la derecha -->
+          <div class="space-y-8">
+            <h2 class="text-5xl font-light text-gray-900 dark:text-white">
+              Compliance
+            </h2>
+            <p class="text-lg text-gray-700 dark:text-gray-300 leading-relaxed">
+              Fomentamos una cultura de cumplimiento que promueve la integridad y el respeto a la legislación en todos los mercados. 
+              Nuestro modelo se sustenta en el Código Ético, supervisado por la Comisión de Auditoría y Cumplimiento del Consejo de 
+              Administración y aplicado por la Unidad de Cumplimiento. Además, contamos con un Canal Directo 24/7 para resolver dudas 
+              y notificar posibles incumplimientos con absoluta confidencialidad.
+            </p>
+            <div>
+              <a 
+                href="/compliance" 
+                class="inline-block bg-[#0a3d5c] text-white px-8 py-4 rounded-lg text-base font-medium hover:bg-[#0a3d5c]/90 transition-colors"
+              >
+                Saber más
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+</WidgetWrapper>
+<script>
+  // Scroll Spy Logic (Vanilla JS)
+  document.addEventListener('DOMContentLoaded', () => {
+    const navLinks = document.querySelectorAll('.tab-link');
+    const sections = document.querySelectorAll('.content-section');
+    // 1. Click Listener: Smooth Scroll
+    navLinks.forEach(link => {
+      link.addEventListener('click', (e) => {
+        const targetId = link.getAttribute('data-target');
+        if (!targetId) return;
+        const targetSection = document.getElementById(targetId);
+        
+        if (targetSection) {
+          // Offset for sticky header + tabs navigation
+          const yOffset = -140; 
+          const y = targetSection.getBoundingClientRect().top + window.pageYOffset + yOffset;
+          window.scrollTo({top: y, behavior: 'smooth'});
+        }
+      });
+    });
+    // 2. Intersection Observer: Activate tab on scroll
+    const observerOptions = {
+      root: null,
+      rootMargin: '-150px 0px -50% 0px', // Fixed offset for header + tabs, bottom threshold at 50%
+      threshold: 0
+    };
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          // Deactivate all
+          navLinks.forEach(link => {
+            link.classList.remove('text-gray-900', 'dark:text-white', 'font-medium', 'active');
+            link.classList.add('text-gray-600', 'dark:text-gray-400');
+            const indicator = link.querySelector('.tab-indicator');
+            if(indicator) indicator.classList.remove('opacity-100');
+          });
+          // Activate current
+          const activeLink = document.querySelector(`.tab-link[data-target="${entry.target.id}"]`);
+          if (activeLink) {
+            activeLink.classList.remove('text-gray-600', 'dark:text-gray-400');
+            activeLink.classList.add('text-gray-900', 'dark:text-white', 'font-medium', 'active');
+            const indicator = activeLink.querySelector('.tab-indicator');
+            if(indicator) indicator.classList.add('opacity-100');
+            
+            // Horizontal scroll ONLY in the nav (not affecting page scroll)
+            const nav = activeLink.closest('nav');
+            if (nav) {
+              const navRect = nav.getBoundingClientRect();
+              const linkRect = activeLink.getBoundingClientRect();
+              const scrollLeft = linkRect.left - navRect.left - (navRect.width / 2) + (linkRect.width / 2) + nav.scrollLeft;
+              nav.scrollTo({ left: scrollLeft, behavior: 'smooth' });
+            }
+          }
+        }
+      });
+    }, observerOptions);
+    sections.forEach(section => observer.observe(section));
+  });
+</script>
+<style>
+  /* Hide scrollbar */
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+</style>

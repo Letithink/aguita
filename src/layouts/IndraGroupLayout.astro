@@ -35,13 +35,13 @@ const {
     <!-- Hero con breadcrumb como en la imagen -->
     {showHero && (
       <section class="bg-gradient-to-b from-gray-50 to-white dark:from-gray-900 dark:to-gray-800">
-        <div class="max-w-7xl mx-auto px-4 md:px-8 py-8 md:py-12">
+        <div class="container py-8 md:py-24">
           <!-- Breadcrumb -->
           {breadcrumb.length > 0 && (
             <nav class="mb-6" aria-label="Breadcrumb">
               <ol class="flex items-center space-x-2 text-sm text-gray-600 dark:text-gray-400">
                 {breadcrumb.map((item, index) => (
-                  <li key={index} class="flex items-center">
+                  <li class="flex items-center">
                     {index > 0 && (
                       <svg class="w-4 h-4 mx-2" fill="currentColor" viewBox="0 0 20 20">
                         <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" />
@@ -87,11 +87,11 @@ const {
     )}
 
     <!-- Contenido con/sin sidebar -->
-    <div class="max-w-7xl mx-auto px-4 md:px-8 py-8 md:py-12">
+    <div class="container py-8 md:py-24">
       <div class={`${showSidebar ? 'lg:flex lg:gap-12' : ''}`}>
         <!-- Contenido principal -->
         <div class={`${showSidebar ? 'lg:w-3/4' : 'w-full'}`}>
-          <div class="prose prose-lg dark:prose-invert max-w-none">
+          <div class="max-w-none [&_h2]:text-2xl [&_h2]:md:text-3xl [&_h2]:font-bold [&_h2]:text-gray-900 [&_h2]:dark:text-white [&_h2]:mt-8 [&_h2]:mb-6 [&_h2]:pb-3 [&_h2]:border-b [&_h2]:border-gray-200 [&_h2]:dark:border-gray-700 [&_h3]:text-xl [&_h3]:md:text-2xl [&_h3]:font-bold [&_h3]:text-gray-900 [&_h3]:dark:text-white [&_h3]:mt-6 [&_h3]:mb-4 [&_p]:text-gray-700 [&_p]:dark:text-gray-300 [&_p]:mb-4 [&_p]:leading-relaxed">
             <slot />
           </div>
         </div>
@@ -107,7 +107,7 @@ const {
                 <ul class="space-y-2">
                   {sidebarLinks.length > 0 ? (
                     sidebarLinks.map((link, index) => (
-                      <li key={index}>
+                      <li>
                         <a 
                           href={link.href} 
                           class="flex items-center text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 p-2 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors"
@@ -131,22 +131,3 @@ const {
   <!-- Footer -->
   <Footer />
 </Layout>
-
-<style>
-  /* Estilos de la página */
-  .prose {
-    @apply max-w-none;
-  }
-  
-  .prose h2 {
-    @apply text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mt-8 mb-6 pb-3 border-b border-gray-200 dark:border-gray-700;
-  }
-  
-  .prose h3 {
-    @apply text-xl md:text-2xl font-bold text-gray-900 dark:text-white mt-6 mb-4;
-  }
-  
-  .prose p {
-    @apply text-gray-700 dark:text-gray-300 mb-4 leading-relaxed;
-  }
-</style>

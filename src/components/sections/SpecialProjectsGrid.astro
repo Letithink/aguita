@@ -1,125 +1,267 @@
 ---
-
-
-interface Project {
-  title: string;
-  description: string;
-  imageSrc: string;
-  href: string;
-  date: string;
-  category: string;
-}
+// src/components/sections/SpecialProjectsGrid.astro
+import { Image } from "astro:assets";
+import { specialProjects } from "../../data/SpecialProjects";
 
 interface Props {
   title?: string;
-  subtitle?: string;
-  projects: Project[];
 }
 
-const { 
-  title = "Proyectos Especiales",
-  subtitle = "Descubre nuestros proyectos más innovadores",
-  projects 
-} = Astro.props;
+const { title = "Descubre nuestros negocios" } = Astro.props;
 ---
 
-<section class="py-16 md:py-24 bg-gray-50">
+<section class="special-projects-section">
   <div class="container">
-    
-    <div class="text-center mb-12 md:mb-16">
-      <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-        {title}
-      </h2>
-      {subtitle && (
-        <p class="text-xl text-gray-600 max-w-3xl mx-auto">
-          {subtitle}
-        </p>
-      )}
-    </div>
+    <h2 class="section-title">{title}</h2>
 
-    
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-      {projects.map((project) => (
-        <article class="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
-          <!-- Imagen del proyecto -->
-          <div class="relative h-56 overflow-hidden">
-            <img 
-              src={project.imageSrc} 
-              alt={project.title}
-              class="w-full h-full object-cover transition-transform duration-300 hover:scale-110"
-              loading="lazy"
-            />
-            <!-- Categoría badge -->
-            <div class="absolute top-4 left-4">
-              <span class="bg-indigo-600 text-white px-3 py-1 rounded-full text-sm font-medium">
-                {project.category}
-              </span>
-            </div>
-          </div>
+    <div class="special-projects-container">
+      <ul class="special-projects-list">
+        {
+          specialProjects.map((project) => (
+            <li class="grid-container-item">
+              <article class="special-project has-image">
+                <a
+                  class="special-project__wrapper is-link"
+                  href={project.href}
+                  target="_blank"
+                  rel="noopener"
+                >
+                  <figure class="size-full special-project__figure background--top-center is-top-left">
+                    <Image
+                      loading="lazy"
+                      src={project.imageSrc}
+                      alt={project.title}
+                      width={1440}
+                      height={1920}
+                      class="project-image"
+                    />
+                    <div class="image-overlay" />
+                  </figure>
 
-          <!-- Contenido del proyecto -->
-          <div class="p-6">
-            <!-- Fecha -->
-            <div class="flex items-center gap-2 text-sm text-gray-500 mb-3">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-              </svg>
-              <span>{project.date}</span>
-            </div>
-
-            <!-- Título -->
-            <h3 class="text-xl font-bold text-gray-900 mb-3 line-clamp-2">
-              {project.title}
-            </h3>
-
-            <!-- Descripción -->
-            <p class="text-gray-600 mb-4 line-clamp-3">
-              {project.description}
-            </p>
-
-            <!-- Enlace -->
-            <a 
-              href={project.href}
-              class="inline-flex items-center gap-2 text-indigo-600 font-semibold hover:text-indigo-700 transition-colors group"
-            >
-              Leer más
-              <svg class="w-5 h-5 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-              </svg>
-            </a>
-          </div>
-        </article>
-      ))}
-    </div>
-
-   
-    <div class="text-center mt-12">
-      <a 
-        href="/noticias" 
-        class="btn btn-outline text-lg px-8 py-3 inline-flex items-center gap-2"
-      >
-        Ver todos los proyectos
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-        </svg>
-      </a>
+                  <div class="special-project__content">
+                    <h4 class="special-project__title" itemprop="name">
+                      {project.title}
+                    </h4>
+                    <p
+                      class="special-project__description"
+                      itemprop="description"
+                    >
+                      {project.description}
+                    </p>
+                  </div>
+                </a>
+              </article>
+            </li>
+          ))
+        }
+      </ul>
     </div>
   </div>
 </section>
 
 <style>
-  
-  .line-clamp-2 {
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
+  /* Variables y Reset */
+  .special-projects-section {
+    padding: 100px 0;
+    background-color: #ffffff;
+    --pd-color-text-high: #002532;
+    --pd-color-text-light: #ffffff;
+    --pd-transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+  }
+
+  .container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .section-title {
+    font-size: 3.5rem;
+    color: var(--pd-color-text-high);
+    margin-bottom: 4rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    text-align: center;
+  }
+
+  /* Grid Layout */
+  .special-projects-container {
+    width: 100%;
+  }
+
+  .special-projects-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 768px) {
+    .special-projects-list {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .special-projects-list {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  /* Card Styles */
+  .grid-container-item {
+    display: flex;
+    perspective: 1000px;
+  }
+
+  .special-project {
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+    height: 100%;
+    min-height: 520px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    transition: var(--pd-transition);
+  }
+
+  .special-project__wrapper {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-decoration: none;
     overflow: hidden;
   }
 
-  .line-clamp-3 {
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
+  .special-project__figure {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
     overflow: hidden;
+    transition: var(--pd-transition);
+  }
+
+  .project-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1s cubic-bezier(0.165, 0.84, 0.44, 1);
+  }
+
+  .image-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      transparent 0%,
+      transparent 50%,
+      rgba(0, 0, 0, 0.6) 100%
+    );
+    transition: var(--pd-transition);
+  }
+
+  /* Content with Solid Background */
+  .special-project__content {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 36px 32px;
+    z-index: 2;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(10px);
+    transition: var(--pd-transition);
+  }
+
+  .special-project__title {
+    color: var(--pd-color-text-light);
+    font-size: 2.2rem;
+    font-weight: 600;
+    margin: 0 0 16px 0;
+    line-height: 1.2;
+    transition: var(--pd-transition);
+  }
+
+  .special-project__description {
+    color: rgba(255, 255, 255, 0.95);
+    font-size: 1.05rem;
+    line-height: 1.6;
+    margin: 0;
+    opacity: 1;
+    transition: var(--pd-transition);
+  }
+
+  /* Hover Effects */
+  .special-project__wrapper:hover .project-image {
+    transform: scale(1.05);
+  }
+
+  .special-project__wrapper:hover .special-project__content {
+    background: rgba(0, 0, 0, 0.65);
+  }
+
+  .special-project__wrapper:hover .special-project__description {
+    color: rgba(255, 255, 255, 1);
+  }
+
+  /* Animation on scroll entry */
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(40px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .grid-container-item {
+    animation: fadeInUp 0.8s ease-out forwards;
+    opacity: 0;
+  }
+
+  .grid-container-item:nth-child(1) {
+    animation-delay: 0.1s;
+  }
+  .grid-container-item:nth-child(2) {
+    animation-delay: 0.2s;
+  }
+  .grid-container-item:nth-child(3) {
+    animation-delay: 0.3s;
+  }
+  .grid-container-item:nth-child(4) {
+    animation-delay: 0.4s;
+  }
+  .grid-container-item:nth-child(5) {
+    animation-delay: 0.5s;
+  }
+  .grid-container-item:nth-child(6) {
+    animation-delay: 0.6s;
+  }
+
+  /* Mobile Adjustments */
+  @media (max-width: 640px) {
+    .section-title {
+      font-size: 2.5rem;
+    }
+    .special-project {
+      min-height: 450px;
+    }
+    .special-project__title {
+      font-size: 1.8rem;
+    }
+    .special-project__content {
+      padding: 24px;
+      bottom: 16px;
+      left: 16px;
+      right: 16px;
+    }
   }
 </style>

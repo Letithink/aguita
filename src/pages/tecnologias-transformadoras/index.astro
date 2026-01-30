@@ -1,0 +1,528 @@
+---
+import { Image } from "astro:assets";
+import IndraPageLayout from "../../layouts/IndraPageLayout.astro";
+import IndraVisualHero from "../../components/widgets/IndraVisualHero.astro";
+import indraNoticiaImg from "../../indra-cards/images/indranoticia.png";
+
+const pageTitle = "Tecnologías transformadoras";
+const pageDescription =
+    "Del conocimiento a la acción: tecnología que transforma el futuro.";
+
+const noticias = [
+    {
+        category: "Indra Group",
+        title: "Indra Group y el Banco de Desarrollo de América Latina y el Caribe firman un acuerdo estratégico para acelerar la digitalización de los servicios públicos en los países miembros.",
+        date: "29 . 01 . 2026",
+        imageSrc: indraNoticiaImg,
+        href: "#",
+    },
+    {
+        category: "Indra Group",
+        title: "Indra Group y el Banco de Desarrollo de América Latina y el Caribe firman un acuerdo estratégico para acelerar la digitalización de los servicios públicos en los países miembros",
+        date: "28 . 01 . 2026",
+        imageSrc: indraNoticiaImg,
+        href: "#",
+    },
+    {
+        category: "Indra Group",
+        title: "Indra Group busca la colaboración del ayuntamiento de Córdoba para acelerar su plan de crecimiento y creación de empleo",
+        date: "27 . 01 . 2026",
+        imageSrc: indraNoticiaImg,
+        href: "#",
+    },
+];
+
+const stats = [
+    {
+        value: "427,6 M€",
+        label: "de gasto en I+D en 2024",
+    },
+    {
+        value: "8,8%",
+        label: "de esfuerzo en innovación (I+D/ventas) en 2024",
+    },
+    {
+        value: "3.014 M€",
+        label: "invertidos en I+D desde 2013",
+    },
+];
+
+const pillars = [
+    {
+        number: "1",
+        title: "Innovación sostenible y ecodiseño",
+        description:
+            "Mejoramos continuamente nuestros sistemas para minimizar su impacto ambiental en todas las etapas de su ciclo de vida.",
+    },
+    {
+        number: "2",
+        title: "Conceptos operativos avanzados",
+        description:
+            "Integramos máquinas, personas y datos en una entidad inteligente que opera en tierra, mar, aire, espacio, ciberespacio y el dominio cognitivo.",
+    },
+    {
+        number: "3",
+        title: "Evolución digital y sistemas inteligentes",
+        description:
+            "Desarrollamos soluciones digitales, interconectadas y adaptativas para abordar desafíos cada vez más complejos en múltiples sectores.",
+    },
+    {
+        number: "4",
+        title: "Nuevas tecnologías de impacto para el futuro",
+        description:
+            "Exploramos tecnologías como semiconductores, espectro radioeléctrico, criptografía y fotónica para anticiparnos a las necesidades del mañana.",
+    },
+    {
+        number: "5",
+        title: "Innovación más allá de los límites",
+        description:
+            "Colaboramos con Gobiernos, centros de investigación, emprendedores y actores sociales para impulsar una innovación compartida y global.",
+    },
+];
+---
+
+<IndraPageLayout
+    title={pageTitle}
+    description={pageDescription}
+    tagline="Tecnología"
+    breadcrumb={[
+        { label: "Inicio", href: "/" },
+        { label: "Tecnologías transformadoras" },
+    ]}
+    fullWidthContent={true}
+>
+    <IndraVisualHero
+        slot="hero"
+        title="Tecnologías transformadoras"
+        tagline=""
+        showTagline={false}
+        backgroundImage="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=1920&q=80"
+        showScrollIndicator={true}
+        overlayGradient="from-blue-900/60 via-indigo-900/50 to-gray-900/70"
+        height="min-h-[50vh]"
+    />
+
+    <!-- Statement Section -->
+    <section class="py-16 md:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2
+                class="text-3xl md:text-5xl font-light text-[#002b45] mb-12 leading-tight"
+            >
+                Del conocimiento a la acción: tecnología que transforma el
+                futuro.
+            </h2>
+            <div
+                class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start"
+            >
+                <div>
+                    <p
+                        class="text-xl leading-relaxed text-[#002b45] font-light mb-8"
+                    >
+                        Impulsamos un futuro más seguro y conectado con la
+                        fuerza de la innovación, que es la espina dorsal de
+                        nuestro liderazgo, y la experiencia.
+                    </p>
+                    <p class="text-lg leading-relaxed text-gray-700">
+                        En un mundo que exige tecnologías más inteligentes,
+                        conectadas y sostenibles, transformamos grandes desafíos
+                        en oportunidades estratégicas.
+                    </p>
+                </div>
+                <div class="lg:border-l lg:border-gray-300 lg:pl-12">
+                    <p class="text-lg leading-relaxed text-gray-700">
+                        Perfeccionamos sistemas, hacemos realidad ideas
+                        visionarias y aplicamos los últimos avances científicos
+                        para ofrecer soluciones de alto valor. Trabajamos junto
+                        a empresas, gobiernos, centros de investigación y
+                        emprendedores como aliados estratégicos para impulsar el
+                        progreso y afrontar los grandes retos del futuro.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-16 bg-[#002b45]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 max-w-3xl mx-auto">
+                <h2 class="text-3xl font-light text-white">
+                    Comprometidos con la innovación como motor constante de
+                    crecimiento
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                {
+                    stats.map((stat) => (
+                        <div class="text-center p-8 bg-white rounded-lg shadow-sm border border-gray-100">
+                            <div class="text-5xl font-bold text-[#002b45] mb-4">
+                                {stat.value}
+                            </div>
+                            <div class="text-gray-600 text-lg">
+                                {stat.label}
+                            </div>
+                        </div>
+                    ))
+                }
+            </div>
+        </div>
+    </section>
+
+    <!-- Charts Section -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <!-- Chart 1: Gasto en I+D -->
+                <div>
+                    <h3
+                        class="text-2xl font-light text-[#002b45] mb-6 border-b border-gray-200 pb-4"
+                    >
+                        Gasto en I+D <span
+                            class="block text-sm text-gray-500 mt-1 font-normal"
+                            >En millones de euros</span
+                        >
+                    </h3>
+                    <div
+                        class="aspect-[4/3] bg-white rounded-lg overflow-hidden border border-gray-100 flex items-center justify-center"
+                    >
+                        <img
+                            src="https://www.indragroup.com/cms-content/2025/10/INDRA_Grafica_Esfuerzo_innovacion-1.jpg"
+                            alt="Gráfica de Gasto en I+D"
+                            class="w-full h-full object-contain p-4"
+                        />
+                    </div>
+                </div>
+
+                <!-- Chart 2: Esfuerzo en innovación -->
+                <div>
+                    <h3
+                        class="text-2xl font-light text-[#002b45] mb-6 border-b border-gray-200 pb-4"
+                    >
+                        Esfuerzo en innovación <span
+                            class="block text-sm text-gray-500 mt-1 font-normal"
+                            >Porcentaje de inversión en I+D sobre ventas</span
+                        >
+                    </h3>
+                    <div
+                        class="aspect-[4/3] bg-white rounded-lg overflow-hidden border border-gray-100 flex items-center justify-center"
+                    >
+                        <img
+                            src="https://www.indragroup.com/cms-content/2025/10/INDRA_Grafica_Esfuerzo_innovacion-1.jpg"
+                            alt="Gráfica de Esfuerzo en innovación"
+                            class="w-full h-full object-contain p-4"
+                        />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Innovation Pillars Section -->
+    <section class="bg-[#0A2540] text-white">
+        {/* Hero Section */}
+        <div class="border-b border-white/10">
+            <div class="max-w-7xl mx-auto px-6 py-20 lg:py-32 text-center">
+                <p class="text-sm text-gray-400 mb-6 tracking-wide uppercase">
+                    Nuestros pilares de innovación
+                </p>
+                <h1
+                    class="text-4xl lg:text-5xl xl:text-6xl font-light leading-tight max-w-5xl mx-auto"
+                >
+                    Abrimos camino con un ecosistema de innovación integral
+                </h1>
+            </div>
+        </div>
+
+        {/* Pillars Section */}
+        <div class="max-w-7xl mx-auto px-6">
+            {
+                pillars.map((pillar) => (
+                    <div class="border-b border-white/10 py-12 lg:py-16 group hover:bg-white/5 transition-colors duration-300">
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                            {/* Number */}
+                            <div class="lg:col-span-2">
+                                <span class="text-6xl lg:text-7xl font-light text-white/40 group-hover:text-white/60 transition-colors duration-300">
+                                    {pillar.number}
+                                </span>
+                            </div>
+
+                            {/* Content */}
+                            <div class="lg:col-span-9">
+                                <h2 class="text-2xl lg:text-3xl font-normal mb-4 group-hover:text-gray-100 transition-colors duration-300">
+                                    {pillar.title}
+                                </h2>
+                                <p class="text-base lg:text-lg text-gray-300 leading-relaxed max-w-3xl">
+                                    {pillar.description}
+                                </p>
+                            </div>
+
+                            {/* Arrow */}
+                            <div class="lg:col-span-1 flex justify-start lg:justify-end">
+                                <div class="w-10 h-10 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                                    <svg
+                                        class="w-6 h-6 text-white/60 group-hover:text-white transition-colors duration-300"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        viewBox="0 0 24 24"
+                                    >
+                                        <path
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            stroke-width="2"
+                                            d="M7 17L17 7M17 7H7M17 7V17"
+                                        />
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                ))
+            }
+        </div>
+
+        {/* Bottom spacing */}
+        <div class="h-20"></div>
+    </section>
+
+    <!-- Modelo de Innovación Section -->
+    <section class="py-16 md:py-24 bg-white dark:bg-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2
+                    class="text-4xl md:text-5xl font-bold text-[#002b45] dark:text-white mb-6"
+                >
+                    Modelo de innovación
+                </h2>
+                <p
+                    class="text-xl text-gray-600 dark:text-gray-400 mb-10 leading-relaxed font-light"
+                >
+                    Un modelo abierto, ágil y flexible, orientado a ampliar y
+                    acelerar de forma estratégica la capacidad de generación y
+                    captación de ideas potencialmente atractivas para ampliar
+                    nuestra oferta de futuro.
+                </p>
+                <a
+                    href="#"
+                    class="inline-flex items-center px-8 py-3 border border-transparent text-base font-medium rounded-full text-white bg-[#002b45] hover:bg-[#003b5c] transition-colors md:py-4 md:text-lg md:px-10"
+                >
+                    Ver más sobre nuestro Modelo de Innovación
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- News Section -->
+    <section class="py-16 md:py-24 bg-white border-t border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="news-header">
+                <h2 class="news-main-title">
+                    Actualidad <span
+                        class="block text-lg text-gray-500 mt-2 font-light"
+                        >Noticias que impulsan el futuro</span
+                    >
+                </h2>
+                <div class="flex gap-4">
+                    <button
+                        type="button"
+                        class="news-arrow"
+                        aria-label="Noticias anteriores"
+                    >
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="24"
+                            height="24"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            ><polyline points="15 18 9 12 15 6"></polyline></svg
+                        >
+                    </button>
+                    <button
+                        type="button"
+                        class="news-arrow"
+                        aria-label="Siguientes noticias"
+                    >
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="24"
+                            height="24"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            ><polyline points="9 18 15 12 9 6"></polyline></svg
+                        >
+                    </button>
+                </div>
+            </div>
+
+            <div class="news-grid">
+                {
+                    noticias.map((noticia) => (
+                        <article class="news-card">
+                            <div class="news-image-wrapper">
+                                <Image
+                                    src={noticia.imageSrc}
+                                    alt={noticia.title}
+                                    class="news-image"
+                                    loading="lazy"
+                                    width={800}
+                                    height={500}
+                                />
+                                <div class="absolute top-4 left-4 bg-white px-3 py-1 text-xs font-bold uppercase tracking-wider text-gray-900">
+                                    {noticia.category}
+                                </div>
+                            </div>
+                            <div class="news-content">
+                                <time class="news-date">{noticia.date}</time>
+                                <h3 class="news-title">{noticia.title}</h3>
+                                <a href={noticia.href} class="news-link">
+                                    Ver noticia
+                                </a>
+                            </div>
+                        </article>
+                    ))
+                }
+            </div>
+        </div>
+    </section>
+</IndraPageLayout>
+
+<style>
+    /* Styles matching Accionistas page */
+    .news-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 3rem;
+    }
+
+    .news-main-title {
+        font-size: 2.5rem;
+        font-weight: 400;
+        color: #0f3460;
+        margin: 0;
+    }
+
+    .news-arrow {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        border: 1px solid #0f3460;
+        background-color: transparent;
+        color: #0f3460;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .news-arrow:hover {
+        background-color: #0f3460;
+        color: white;
+    }
+
+    .news-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    @media (min-width: 768px) {
+        .news-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media (min-width: 1024px) {
+        .news-grid {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+
+    .news-card {
+        background-color: #ffffff;
+        border-radius: 16px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        transition:
+            transform 0.3s ease,
+            box-shadow 0.3s ease;
+        border: 1px solid #f0f0f0;
+    }
+
+    .news-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+    }
+
+    .news-image-wrapper {
+        width: 100%;
+        height: 240px;
+        overflow: hidden;
+        position: relative;
+    }
+
+    .news-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.3s ease;
+    }
+
+    .news-card:hover .news-image {
+        transform: scale(1.05);
+    }
+
+    .news-content {
+        padding: 1.5rem;
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .news-date {
+        display: block;
+        font-size: 0.875rem;
+        color: #666;
+        margin-bottom: 0.75rem;
+        font-weight: 500;
+    }
+
+    .news-title {
+        font-size: 1.125rem;
+        font-weight: 400;
+        color: #0f3460;
+        line-height: 1.5;
+        margin: 0 0 1.5rem 0;
+        flex-grow: 1;
+    }
+
+    .news-link {
+        display: inline-block;
+        color: #0f3460;
+        font-size: 0.9375rem;
+        font-weight: 600;
+        text-decoration: none;
+        border-bottom: 2px solid #0f3460;
+        padding-bottom: 2px;
+        width: fit-content;
+        transition:
+            color 0.3s ease,
+            border-color 0.3s ease;
+    }
+
+    .news-link:hover {
+        color: #10b981;
+        border-color: #10b981;
+    }
+</style>

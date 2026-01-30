@@ -1,0 +1,146 @@
+---
+// src/components/widgets/IndraHero.astro
+import type { IndraHero as Props } from "../../types/indra.d.ts";
+
+const {
+  title = await Astro.slots.render("title"),
+  subtitle = await Astro.slots.render("subtitle"),
+  tagline,
+  showTagline = true,
+  showBreadcrumb = false,
+  breadcrumbItems = [],
+  backgroundImage,
+  ctaPrimary,
+  ctaSecondary,
+  id,
+  isDark = false,
+  classes = {},
+  bg = await Astro.slots.render("bg"),
+} = Astro.props;
+---
+
+<section
+  id={id}
+  class={`
+    relative bg-white dark:bg-gray-900
+    ${isDark ? "text-white" : "text-gray-900"}
+    ${classes?.container || ""}
+  `}
+>
+  {
+    backgroundImage && (
+      <div class="absolute inset-0 z-0 opacity-10">
+        <img
+          src={backgroundImage}
+          alt=""
+          class="w-full h-full object-cover"
+          loading="eager"
+        />
+      </div>
+    )
+  }
+
+  <div class="relative max-w-7xl mx-auto px-4 md:px-8 py-12 md:py-20">
+    <!-- Breadcrumb -->
+    {
+      showBreadcrumb && breadcrumbItems.length > 0 && (
+        <nav class="mb-6" aria-label="Breadcrumb">
+          <ol class="flex items-center space-x-2 text-sm text-gray-600 dark:text-gray-400">
+            {breadcrumbItems.map((item, index) => (
+              <li class="flex items-center">
+                {index > 0 && (
+                  <svg
+                    class="w-4 h-4 mx-1"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
+                      clip-rule="evenodd"
+                    />
+                  </svg>
+                )}
+                {item.href ? (
+                  <a
+                    href={item.href}
+                    class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+                  >
+                    {item.text}
+                  </a>
+                ) : (
+                  <span class="text-gray-900 dark:text-white font-medium">
+                    {item.text}
+                  </span>
+                )}
+              </li>
+            ))}
+          </ol>
+        </nav>
+      )
+    }
+
+    <div class="max-w-4xl">
+      <!-- Tagline -->
+      {
+        showTagline && tagline && (
+          <div class="mb-6">
+            <span class="inline-block px-4 py-2 bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-300 text-sm font-semibold rounded-full">
+              {tagline}
+            </span>
+          </div>
+        )
+      }
+
+      <!-- Título -->
+      {
+        title && (
+          <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 tracking-tight">
+            <span set:html={title} />
+          </h1>
+        )
+      }
+
+      <!-- Subtítulo -->
+      {
+        subtitle && (
+          <p class="text-xl text-gray-700 dark:text-gray-300 mb-8">
+            <span set:html={subtitle} />
+          </p>
+        )
+      }
+
+      <!-- Contenido slot -->
+      <div class="prose prose-lg dark:prose-invert max-w-none">
+        <slot />
+      </div>
+
+      <!-- Call to Actions -->
+      {
+        (ctaPrimary || ctaSecondary) && (
+          <div class="mt-12 flex flex-col sm:flex-row gap-4">
+            {ctaPrimary && (
+              <a
+                href={ctaPrimary.href}
+                class="px-8 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-lg transition-colors duration-200 inline-flex items-center justify-center"
+                {...ctaPrimary}
+              >
+                {ctaPrimary.text}
+              </a>
+            )}
+
+            {ctaSecondary && (
+              <a
+                href={ctaSecondary.href}
+                class="px-8 py-3 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 text-gray-800 dark:text-gray-200 font-semibold rounded-lg transition-colors duration-200 inline-flex items-center justify-center"
+                {...ctaSecondary}
+              >
+                {ctaSecondary.text}
+              </a>
+            )}
+          </div>
+        )
+      }
+    </div>
+  </div>
+</section>

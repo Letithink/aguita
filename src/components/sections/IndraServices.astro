@@ -1,0 +1,140 @@
+---
+// src/components/sections/IndraServices.astro
+// Sección de servicios principales del grupo Indra
+import WidgetWrapper from "../ui/WidgetWrapper.astro";
+
+interface Service {
+  icon: string;
+  title: string;
+  description: string;
+  image: string;
+  href?: string;
+}
+
+interface Props {
+  title?: string;
+  subtitle?: string;
+  services?: Service[];
+  class?: string;
+}
+
+const {
+  title = "Nuestros Servicios",
+  subtitle = "Ofrecemos soluciones tecnológicas de vanguardia en sectores estratégicos",
+  services = [
+    {
+      icon: "shield",
+      title: "Defensa y Seguridad",
+      description: "Sistemas avanzados de defensa, ciberseguridad y soluciones de vigilancia para proteger infraestructuras críticas.",
+      image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&h=500&fit=crop",
+      href: "/sectores/defensa",
+    },
+    {
+      icon: "plane",
+      title: "Transporte y Tráfico",
+      description: "Soluciones inteligentes de movilidad urbana, gestión de tráfico y sistemas de transporte conectados.",
+      image: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=800&h=500&fit=crop",
+      href: "/sectores/transporte",
+    },
+    {
+      icon: "cpu",
+      title: "Tecnología e IT",
+      description: "Transformación digital, cloud computing, inteligencia artificial y soluciones tecnológicas empresariales.",
+      image: "https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&h=500&fit=crop",
+      href: "/sectores/tecnologia",
+    },
+  ],
+  class: className = "",
+} = Astro.props;
+
+// SVG icons mapping
+const icons: Record<string, string> = {
+  shield: `<svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+  </svg>`,
+  plane: `<svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+  </svg>`,
+  cpu: `<svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
+  </svg>`,
+};
+---
+
+
+
+<WidgetWrapper id="servicios" isDark={false} containerClass={className}>
+    <!-- Header -->
+    <div class="text-center mb-12 md:mb-16">
+      <h2 class="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4">
+        {title}
+      </h2>
+      <p class="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">
+        {subtitle}
+      </p>
+    </div>
+
+    <!-- Services Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      {services.map((service) => (
+        <article class="group bg-white dark:bg-gray-800 rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 border border-gray-100 dark:border-gray-700">
+          <!-- Image -->
+          <div class="relative h-56 overflow-hidden">
+            <img
+              src={service.image}
+              alt={`Imagen representativa de ${service.title}`}
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+              loading="lazy"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-gray-900/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+          </div>
+          
+          <!-- Content -->
+          <div class="p-6">
+            <div class="w-12 h-12 bg-indigo-600 rounded-lg flex items-center justify-center mb-4 group-hover:bg-indigo-700 transition-colors duration-300 shadow-sm">
+              <Fragment set:html={icons[service.icon] || icons.cpu} />
+            </div>
+            
+            <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-3 line-clamp-2">
+              {service.title}
+            </h3>
+            
+            <p class="text-gray-600 dark:text-gray-400 mb-4 leading-relaxed line-clamp-3">
+              {service.description}
+            </p>
+            
+            {service.href && (
+              <a 
+                href={service.href}
+                class="inline-flex items-center gap-2 text-indigo-600 dark:text-indigo-400 font-semibold hover:text-indigo-700 dark:hover:text-indigo-300 transition-colors group/link"
+              >
+                Descubrir más
+                <svg class="w-5 h-5 group-hover/link:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </a>
+            )}
+          </div>
+        </article>
+      ))}
+    </div>
+</WidgetWrapper>
+
+<style>
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  article {
+    animation: fade-up 0.6s ease-out forwards;
+  }
+
+  article:nth-child(2) {
+    animation-delay: 0.1s;
+  }
+  
+  article:nth-child(3) {
+    animation-delay: 0.2s;
+  }
+</style>

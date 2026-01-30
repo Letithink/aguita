@@ -1,0 +1,219 @@
+---
+
+import IndraPageLayout from "../../layouts/IndraPageLayout.astro";
+import IndraVisualHero from "../../components/widgets/IndraVisualHero.astro";
+import IndraServices from "../../components/sections/IndraServices.astro";
+import IndraAboutTabs from "../../components/sections/IndraAboutTabs.astro";
+
+const pageTitle = "Tech for the future";
+const pageDescription =
+    "Indra Group es una compañía global de referencia en los sectores de Defensa, Aeroespacio y Tecnologías Digitales Avanzadas.";
+---
+
+
+<IndraPageLayout
+    title={pageTitle}
+    description={pageDescription}
+    tagline="Grupo"
+    breadcrumb={[{ label: "Inicio", href: "/" }, { label: "Grupo" }]}
+>
+
+    <IndraVisualHero
+        slot="hero"
+        title="Tech for the future"
+        tagline=""
+        showTagline={false}
+        backgroundImage="https://mgx-backend-cdn.metadl.com/generate/images/933627/2026-01-26/dac858b7-7d1c-472b-8258-f1bd27c61b1b.png"
+        showScrollIndicator={true}
+        overlayGradient="from-gray-900/40 via-gray-900/30 to-gray-900/50"
+        height="min-h-[60vh]"
+    />
+
+
+    <section id="about" class="py-16 md:py-24 bg-white dark:bg-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div
+                class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start"
+            >
+                <!-- Columna izquierda: Statement principal -->
+                <div>
+                    <p
+                        class="text-lg md:text-xl lg:text-2xl leading-relaxed text-gray-900 dark:text-white font-light max-w-lg"
+                    >
+                        Indra Group es una compañía global de referencia en los
+                        sectores de Defensa, Aeroespacio y Tecnologías Digitales
+                        Avanzadas. Creemos en la tecnología como un elemento
+                        estratégico que nos permite construir un futuro mejor y
+                        más seguro para todos.
+                    </p>
+                </div>
+
+                <!-- Columna derecha: Detalle con línea divisoria -->
+                <div class="lg:border-l lg:border-gray-300 lg:pl-12 space-y-6">
+                    <p
+                        class="text-lg leading-relaxed text-gray-600 dark:text-gray-300"
+                    >
+                        Impulsamos nuevas capacidades que se anticipan a los
+                        retos del mañana, a través de tecnologías innovadoras,
+                        relaciones de confianza, un firme compromiso con la
+                        sostenibilidad y el mejor talento.
+                    </p>
+                    <p
+                        class="text-lg leading-relaxed text-gray-600 dark:text-gray-300"
+                    >
+                        Así contribuimos a las nuevas transformaciones que
+                        países, sociedad, negocios y personas necesitan para
+                        asegurar su autonomía estratégica, su libertad y su
+                        prosperidad.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- servicios -->
+    <IndraServices />
+
+    <!--  estadísticas -->
+    <section class="py-16 md:py-24 bg-white dark:bg-gray-800">
+        <div class="container">
+            <div class="text-center mb-12 md:mb-16">
+                <h2
+                    class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4"
+                >
+                    Nuestras principales magnitudes de un vistazo
+                </h2>
+            </div>
+
+            <div
+                class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-0 divide-x-0 md:divide-x divide-gray-200 dark:divide-gray-700"
+            >
+                <div class="px-6 py-8 text-center md:text-left">
+                    <div
+                        class="text-sm font-medium text-indigo-600 dark:text-indigo-400 mb-2 uppercase tracking-wide"
+                    >
+                        Países
+                    </div>
+                    <div
+                        class="text-4xl lg:text-5xl font-bold text-slate-800 dark:text-white mb-1"
+                    >
+                        140+
+                    </div>
+                    <div class="text-sm text-gray-600 dark:text-gray-400">
+                        Presencia global
+                    </div>
+                </div>
+
+                <div class="px-6 py-8 text-center md:text-left">
+                    <div
+                        class="text-sm font-medium text-indigo-600 dark:text-indigo-400 mb-2 uppercase tracking-wide"
+                    >
+                        Empleados
+                    </div>
+                    <div
+                        class="text-4xl lg:text-5xl font-bold text-slate-800 dark:text-white mb-1"
+                    >
+                        56K
+                    </div>
+                    <div class="text-sm text-gray-600 dark:text-gray-400">
+                        Profesionales
+                    </div>
+                </div>
+
+                <div class="px-6 py-8 text-center md:text-left">
+                    <div
+                        class="text-sm font-medium text-indigo-600 dark:text-indigo-400 mb-2 uppercase tracking-wide"
+                    >
+                        Ingresos
+                    </div>
+                    <div
+                        class="text-4xl lg:text-5xl font-bold text-slate-800 dark:text-white mb-1"
+                    >
+                        €4.3B
+                    </div>
+                    <div class="text-sm text-gray-600 dark:text-gray-400">
+                        Facturación anual
+                    </div>
+                </div>
+
+                <div class="px-6 py-8 text-center md:text-left">
+                    <div
+                        class="text-sm font-medium text-indigo-600 dark:text-indigo-400 mb-2 uppercase tracking-wide"
+                    >
+                        Experiencia
+                    </div>
+                    <div
+                        class="text-4xl lg:text-5xl font-bold text-slate-800 dark:text-white mb-1"
+                    >
+                        40+
+                    </div>
+                    <div class="text-sm text-gray-600 dark:text-gray-400">
+                        Años en el sector
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <IndraAboutTabs />
+
+
+    <section class="py-16 md:py-24 bg-white dark:bg-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center">
+                <h2
+                    class="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-6"
+                >
+                    Líderes en Transformación Digital
+                </h2>
+                <p class="text-xl text-gray-600 dark:text-gray-400 mb-8">
+                    Indra Group es una empresa global de tecnología y
+                    consultoría que impulsa la transformación digital en más de
+                    140 países. Nuestras soluciones innovadoras impactan en
+                    sectores clave como defensa, transporte, energía y finanzas.
+                </p>
+                <a
+                    href="/sobre-el-grupo"
+                    class="inline-flex items-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 md:py-4 md:text-lg md:px-10"
+                >
+                    Conocer más sobre Indra
+                </a>
+            </div>
+        </div>
+    </section>
+</IndraPageLayout>
+<style>
+    @keyframes fade-in-up {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    .animate-fade-in-up {
+        animation: fade-in-up 0.8s ease-out forwards;
+    }
+    /* Animaciones para las secciones */
+    section {
+        opacity: 0;
+        animation: fade-in-up 0.8s ease-out forwards;
+    }
+    section:nth-child(1) {
+        animation-delay: 0.1s;
+    }
+    section:nth-child(2) {
+        animation-delay: 0.2s;
+    }
+    section:nth-child(3) {
+        animation-delay: 0.3s;
+    }
+    section:nth-child(4) {
+        animation-delay: 0.4s;
+    }
+    section:nth-child(5) {
+        animation-delay: 0.5s;
+    }
+</style>

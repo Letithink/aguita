@@ -1,0 +1,190 @@
+---
+// src/components/sections/IndraMetrics.astro
+---
+
+<section
+    class="metrics metrics--small is-inverse has-double-text"
+    data-anchor="true"
+    id="m24"
+    itemscope=""
+    itemtype="https://schema.org/Thing"
+>
+    <div class="metrics__container container">
+        <h3 class="metrics__title">
+            Nuestras principales <mark
+                style="background-color:rgba(0, 0, 0, 0)"
+                class="has-inline-color has-white-color"
+                ><span class="highlighted-span">magnitudes </span></mark
+            >de un vistazo
+        </h3>
+        <ul class="metrics__list">
+            <li class="metrics__item" style="--line-scale: 1;">
+                <h4 class="metrics__predescription">Ventas <br />2024</h4>
+                <p class="metrics__numbers">4.843 M€</p>
+                <h4 class="metrics__description">>12% vs 2023</h4>
+            </li>
+            <li class="metrics__item" style="--line-scale: 1;">
+                <h4 class="metrics__predescription">
+                    Profesionales <br />2024
+                </h4>
+                <p class="metrics__numbers">>60.000</p>
+                <h4 class="metrics__description">en todo el mundo</h4>
+            </li>
+            <li class="metrics__item" style="--line-scale: 1;">
+                <h4 class="metrics__predescription">
+                    Presencia <br />comercial
+                </h4>
+                <p class="metrics__numbers">>140</p>
+                <h4 class="metrics__description">países</h4>
+            </li>
+            <li class="metrics__item" style="--line-scale: 1;">
+                <h4 class="metrics__predescription">
+                    Esfuerzo I+D+i <br />sobre ventas 2024
+                </h4>
+                <p class="metrics__numbers">8,8%</p>
+                <h4 class="metrics__description">Inversión: 427 M€</h4>
+            </li>
+        </ul>
+    </div>
+</section>
+
+<style>
+    /* Estilos base para la sección de métricas */
+    .metrics.is-inverse {
+        background-color: #0b0f19; /* Dark Indra-like blue/black */
+        color: #ffffff;
+        padding: 5rem 0;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 24px;
+    }
+
+    /* Título */
+    .metrics__title {
+        font-size: 2.5rem;
+        font-weight: 300;
+        margin-bottom: 4rem;
+        max-width: 800px;
+        line-height: 1.2;
+    }
+
+    @media (min-width: 768px) {
+        .metrics__title {
+            font-size: 3.5rem;
+        }
+    }
+
+    .highlighted-span {
+        font-weight: 700;
+        color: #ffffff;
+        position: relative;
+    }
+
+    .highlighted-span::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background-color: currentColor;
+    }
+
+    /* Lista de métricas */
+    .metrics__list {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 3rem;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    @media (min-width: 768px) {
+        .metrics__list {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media (min-width: 1024px) {
+        .metrics__list {
+            grid-template-columns: repeat(4, 1fr);
+            gap: 4rem;
+        }
+    }
+
+    /* Item individual */
+    .metrics__item {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        padding-left: 1.5rem;
+        border-left: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .metrics__predescription {
+        font-size: 1.125rem;
+        color: rgba(255, 255, 255, 0.7);
+        margin: 0 0 1rem 0;
+        font-weight: 400;
+        line-height: 1.4;
+        min-height: 3rem; /* Para alinear con los <br> */
+    }
+
+    .metrics__numbers {
+        font-size: 3rem;
+        font-weight: 700;
+        margin: 0 0 0.5rem 0;
+        color: #ffffff;
+        line-height: 1;
+        letter-spacing: -1px;
+    }
+
+    @media (max-width: 768px) {
+        .metrics__numbers {
+            font-size: 2.5rem;
+        }
+    }
+
+    .metrics__description {
+        font-size: 1rem;
+        color: #4ade80; /* Green highlight color */
+        margin: 0;
+        font-weight: 500;
+    }
+
+    /* Animación simple de entrada */
+    .metrics__item {
+        opacity: 0;
+        animation: fadeInUp 0.8s ease forwards;
+    }
+
+    .metrics__item:nth-child(1) {
+        animation-delay: 0.1s;
+    }
+    .metrics__item:nth-child(2) {
+        animation-delay: 0.2s;
+    }
+    .metrics__item:nth-child(3) {
+        animation-delay: 0.3s;
+    }
+    .metrics__item:nth-child(4) {
+        animation-delay: 0.4s;
+    }
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>

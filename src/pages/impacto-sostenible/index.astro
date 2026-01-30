@@ -1,0 +1,318 @@
+---
+// src/pages/impacto-sostenible/index.astro
+import { Image } from "astro:assets";
+import IndraPageLayout from "../../layouts/IndraPageLayout.astro";
+import IndraVisualHero from "../../components/widgets/IndraVisualHero.astro";
+import IndraSustainabilityTabs from "../../components/sections/IndraSustainabilityTabs.astro";
+import DocumentsDownload from "../../components/ui/DocumentsDownload.astro";
+import indraNoticiaImg from "../../indra-cards/images/indranoticia.png";
+
+const pageTitle = "Impacto Sostenible";
+const pageDescription =
+    "El compromiso de Indra Group con la sostenibilidad es parte estructural de la estrategia e impulsa cada decisión.";
+
+const noticias = [
+    {
+        title: "Indra Group busca la colaboración del ayuntamiento de Córdoba para acelerar su plan de crecimiento y creación de empleo",
+        imageSrc: indraNoticiaImg,
+        date: "27.01.2026",
+        href: "/noticias/cordoba",
+    },
+    {
+        title: "Indra Group y Fundación Universia lanzan becas STEM para impulsar la empleabilidad de universitarios con discapacidad",
+        imageSrc: indraNoticiaImg,
+        date: "27.01.2026",
+        href: "/noticias/becas-stem",
+    },
+    {
+        title: "Indra Group firma un acuerdo de colaboración tecnológica con la escudería de F1 BWT Alpine Formula One Team",
+        imageSrc: indraNoticiaImg,
+        date: "23.01.2026",
+        href: "/noticias/alpine-f1",
+    },
+];
+---
+
+<IndraPageLayout
+    title={pageTitle}
+    description={pageDescription}
+    tagline="Sostenibilidad"
+    breadcrumb={[
+        { label: "Inicio", href: "/" },
+        { label: "Impacto Sostenible" },
+    ]}
+>
+    <!-- Hero Visual -->
+    <IndraVisualHero
+        slot="hero"
+        title="Impacto sostenible"
+        tagline=""
+        showTagline={false}
+        backgroundImage="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1920&q=80"
+        showScrollIndicator={true}
+        overlayGradient="from-emerald-900/60 via-teal-900/50 to-gray-900/70"
+        height="min-h-[60vh]"
+    />
+
+    <!-- Statement Section -->
+    <section id="statement" class="py-16 md:py-24 bg-white dark:bg-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div
+                class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start"
+            >
+                <!-- Columna izquierda: Statement principal -->
+                <div>
+                    <p
+                        class="text-lg md:text-xl lg:text-2xl leading-relaxed text-gray-900 dark:text-white font-light max-w-lg"
+                    >
+                        Nuestro compromiso con la sostenibilidad es parte
+                        estructural de nuestra estrategia e impulsa cada
+                        decisión que tomamos.
+                    </p>
+                </div>
+
+                <!-- Columna derecha: Detalle con línea divisoria -->
+                <div class="lg:border-l lg:border-gray-300 lg:pl-12 space-y-6">
+                    <p
+                        class="text-lg leading-relaxed text-gray-600 dark:text-gray-300"
+                    >
+                        Indra Group es top 5% en sostenibilidad por S&P Global,
+                        y reafirma su liderazgo por cuarto año consecutivo en el
+                        sector Software and IT Services a nivel mundial. Somos
+                        la única compañía del sector que suma 19 años
+                        consecutivos ininterrumpidos en el índice best-in-class
+                        de S&P (antes conocido como DJSI).
+                    </p>
+                </div>
+            </div>
+
+            <!-- Documentos -->
+            <DocumentsDownload class="mt-16" />
+        </div>
+    </section>
+
+    <!-- Tabs de Sostenibilidad -->
+    <IndraSustainabilityTabs />
+
+    <!-- Noticias Relacionadas con nuevo diseño -->
+    <section class="py-16 md:py-24" style="background-color: #e8e5df;">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="news-header">
+                <h2 class="news-main-title">Actualidad</h2>
+                <button
+                    type="button"
+                    class="news-arrow"
+                    aria-label="Ver más noticias"
+                >
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    >
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="news-grid">
+                {
+                    noticias.map((noticia) => (
+                        <article class="news-card">
+                            <div class="news-image-wrapper">
+                                <Image
+                                    src={noticia.imageSrc}
+                                    alt={noticia.title}
+                                    class="news-image"
+                                    loading="lazy"
+                                    width={800}
+                                    height={500}
+                                />
+                            </div>
+                            <div class="news-content">
+                                <time class="news-date">{noticia.date}</time>
+                                <h3 class="news-title">{noticia.title}</h3>
+                                <a href={noticia.href} class="news-link">
+                                    Ver noticia
+                                </a>
+                            </div>
+                        </article>
+                    ))
+                }
+            </div>
+        </div>
+    </section>
+</IndraPageLayout>
+
+<style>
+    /* News Section Styles */
+    .news-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 3rem;
+    }
+
+    .news-main-title {
+        font-size: 2.5rem;
+        font-weight: 400;
+        color: #0f3460;
+        margin: 0;
+    }
+
+    .news-arrow {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        border: none;
+        background-color: transparent;
+        color: #10b981;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .news-arrow:hover {
+        background-color: #10b981;
+        color: white;
+    }
+
+    .news-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    @media (min-width: 768px) {
+        .news-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media (min-width: 1024px) {
+        .news-grid {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+
+    .news-card {
+        background-color: #ffffff;
+        border-radius: 16px;
+        overflow: hidden;
+        transition:
+            transform 0.3s ease,
+            box-shadow 0.3s ease;
+    }
+
+    .news-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+    }
+
+    .news-image-wrapper {
+        width: 100%;
+        height: 240px;
+        overflow: hidden;
+    }
+
+    .news-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.3s ease;
+    }
+
+    .news-card:hover .news-image {
+        transform: scale(1.05);
+    }
+
+    .news-content {
+        padding: 1.5rem;
+    }
+
+    .news-date {
+        display: block;
+        font-size: 0.875rem;
+        color: #0f3460;
+        margin-bottom: 0.75rem;
+        font-weight: 500;
+    }
+
+    .news-title {
+        font-size: 1.125rem;
+        font-weight: 400;
+        color: #0f3460;
+        line-height: 1.5;
+        margin: 0 0 1rem 0;
+        min-height: 3.375rem;
+    }
+
+    .news-link {
+        display: inline-block;
+        color: #0f3460;
+        font-size: 0.9375rem;
+        font-weight: 500;
+        text-decoration: none;
+        border-bottom: 2px solid #0f3460;
+        padding-bottom: 2px;
+        transition:
+            color 0.3s ease,
+            border-color 0.3s ease;
+    }
+
+    .news-link:hover {
+        color: #10b981;
+        border-color: #10b981;
+    }
+
+    @media (max-width: 768px) {
+        .news-main-title {
+            font-size: 2rem;
+        }
+
+        .news-image-wrapper {
+            height: 200px;
+        }
+    }
+
+    /* Animations */
+    @keyframes fade-in-up {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    section {
+        opacity: 0;
+        animation: fade-in-up 0.8s ease-out forwards;
+    }
+
+    section:nth-child(1) {
+        animation-delay: 0.1s;
+    }
+    section:nth-child(2) {
+        animation-delay: 0.2s;
+    }
+    section:nth-child(3) {
+        animation-delay: 0.3s;
+    }
+
+    .line-clamp-3 {
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+</style>

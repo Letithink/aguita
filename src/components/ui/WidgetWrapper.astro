@@ -1,0 +1,50 @@
+---
+// src/components/ui/WidgetWrapper.astro
+import { twMerge } from "tailwind-merge";
+
+interface Props {
+    id?: string;
+    isDark?: boolean;
+    containerClass?: string;
+    bg?: string;
+    as?: string;
+    class?: string;
+}
+
+const {
+    id,
+    isDark = false,
+    containerClass = "",
+    bg = "",
+    as = "section",
+    class: className = "",
+} = Astro.props;
+
+const WrapperTag = as;
+const bgClass = bg
+    ? bg
+    : isDark
+      ? "bg-gray-900 dark:bg-gray-900"
+      : "bg-gray-50 dark:bg-gray-900";
+const textColor = isDark ? "text-white" : "text-gray-900 dark:text-white";
+
+// Base classes matching our current design system (max-w-7xl, px-4)
+const baseContainerClass = "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative";
+---
+
+<WrapperTag
+    class={twMerge(
+        "relative py-16 md:py-24 overflow-hidden",
+        bgClass,
+        textColor,
+        className,
+    )}
+    id={id}
+>
+    <!-- Slot para fondo personalizado si se necesita -->
+    <slot name="bg" />
+
+    <div class={twMerge(baseContainerClass, containerClass)}>
+        <slot />
+    </div>
+</WrapperTag>

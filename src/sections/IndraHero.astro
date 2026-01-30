@@ -1,0 +1,111 @@
+---
+// src/components/sections/IndraHero.astro
+// Solo la sección que va DEBAJO del header
+
+interface Props {
+  title?: string;
+  subtitle?: string;
+  tagline?: string;
+  showTagline?: boolean;
+  showBreadcrumb?: boolean;
+  breadcrumbItems?: Array<{ text: string; href?: string }>;
+  backgroundImage?: string;
+}
+
+const {
+  title = "Tech for the future",
+  subtitle,
+  tagline,
+  showTagline = true,
+  showBreadcrumb = false,
+  breadcrumbItems = [],
+  backgroundImage,
+} = Astro.props;
+---
+
+<section class="relative bg-gradient-to-b from-white to-gray-50 dark:from-gray-900 dark:to-gray-800">
+  <!-- Fondo sutil si hay imagen -->
+  {backgroundImage && (
+    <div class="absolute inset-0 z-0 opacity-10">
+      <img 
+        src={backgroundImage} 
+        alt="" 
+        class="w-full h-full object-cover"
+        loading="eager"
+      />
+    </div>
+  )}
+  
+  <!-- Elementos decorativos -->
+  <div class="absolute inset-0 bg-grid-gray-900/[0.02] dark:bg-grid-white/[0.02] bg-[size:60px_60px]"></div>
+  <div class="absolute top-1/4 right-1/4 w-64 h-64 bg-blue-500/5 rounded-full blur-3xl"></div>
+  <div class="absolute bottom-1/4 left-1/4 w-96 h-96 bg-indigo-500/5 rounded-full blur-3xl"></div>
+
+  <div class="relative max-w-7xl mx-auto px-4 md:px-8 py-16 md:py-24 lg:py-32">
+    <div class="text-center">
+      <!-- Tagline (opcional) -->
+      {showTagline && tagline && (
+        <div class="inline-block mb-6">
+          <span class="inline-flex items-center px-4 py-2 bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-300 text-sm font-semibold rounded-full">
+            {tagline}
+          </span>
+        </div>
+      )}
+
+      <!-- Título principal -->
+      <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 dark:text-white mb-6 tracking-tight">
+        {title}
+      </h1>
+
+      <!-- Subtítulo/línea 1 -->
+      <p class="text-xl md:text-2xl text-gray-700 dark:text-gray-300 mb-6 max-w-3xl mx-auto">
+        Indra Group es una compañía global de referencia en los sectores de Defensa, Aeroespacio y Tecnologías Digitales Avanzadas.
+      </p>
+
+      <!-- Línea 2 -->
+      <p class="text-lg md:text-xl text-gray-600 dark:text-gray-400 mb-8 max-w-3xl mx-auto">
+        Creemos en la tecnología como un elemento estratégico que nos permite construir un futuro mejor y más seguro para todos.
+      </p>
+
+      <!-- Línea 3 -->
+      <div class="max-w-4xl mx-auto space-y-4 text-gray-700 dark:text-gray-300">
+        <p class="text-lg">
+          Impulsamos nuevas capacidades que se anticipan a los retos del mañana, a través de tecnologías innovadoras, relaciones de confianza, un firme compromiso con la sostenibilidad y el mejor talento.
+        </p>
+        
+        <p class="text-lg font-medium">
+          Así contribuimos a las nuevas transformaciones que países, sociedad, negocios y personas necesitan para asegurar su autonomía estratégica, su libertad y su prosperidad.
+        </p>
+      </div>
+
+      <!-- Botones de acción (opcionales) -->
+      <div class="mt-12 flex flex-col sm:flex-row gap-4 justify-center">
+        <a 
+          href="/servicios" 
+          class="px-8 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-lg transition-colors duration-200 inline-flex items-center justify-center"
+        >
+          Conoce nuestros servicios
+          <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+          </svg>
+        </a>
+        
+        <a 
+          href="/contacto" 
+          class="px-8 py-3 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 text-gray-800 dark:text-gray-200 font-semibold rounded-lg transition-colors duration-200 inline-flex items-center justify-center"
+        >
+          Contáctanos
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Indicador de scroll -->
+  <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2">
+    <div class="animate-bounce">
+      <svg class="w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+      </svg>
+    </div>
+  </div>
+</section>

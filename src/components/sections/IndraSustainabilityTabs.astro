@@ -1,0 +1,473 @@
+---
+// src/components/sections/IndraSustainabilityTabs.astro
+// Componente de navegación con tabs para la página de Impacto Sostenible
+import WidgetWrapper from "../ui/WidgetWrapper.astro";
+
+const tabs = [
+    { id: "plan", label: "Plan ESG" },
+    { id: "ods", label: "Contribución ODS" },
+    { id: "indices", label: "Índices ESG" },
+    { id: "huella", label: "Huella Carbono" },
+    { id: "pilares", label: "Los 3 Pilares" },
+];
+
+const pilares = [
+    {
+        title: "Impacto Ambiental",
+        description:
+            "Integramos el compromiso ambiental en nuestras operaciones, soluciones y cadena de valor, con una estrategia alineada con el Acuerdo de París y la Agenda 2030. Impulsamos tecnologías sostenibles, optimizamos recursos y promovemos una transición ecológica justa.",
+        icon: "leaf",
+        href: "/impacto-sostenible/impacto-ambiental",
+        color: "bg-emerald-600",
+        image: "https://www.indragroup.com/cms-content/2025/09/AdobeStock_3673419132.jpg",
+    },
+    {
+        title: "Impacto Social",
+        description:
+            "Promovemos entornos laborales inclusivos, seguros y éticos, respetando los derechos fundamentales y contribuyendo activamente al desarrollo social. Fomentamos la diversidad, el bienestar y la equidad como ejes de nuestro impacto positivo.",
+        icon: "users",
+        href: "/impacto-sostenible/impacto-social",
+        color: "bg-blue-600",
+        image: "https://www.indragroup.com/cms-content/2025/10/AdobeStock_14600516122.jpg",
+    },
+    {
+        title: "Impacto Ético",
+        description:
+            "Actuamos con integridad, promovemos la innovación sostenible y extendemos nuestro compromiso ético a toda la cadena de valor. Fortalecemos la transparencia, el cumplimiento normativo y la gestión responsable para generar confianza y valor a largo plazo.",
+        icon: "shield",
+        href: "/impacto-sostenible/impacto-etico",
+        color: "bg-purple-600",
+        image: "https://www.indragroup.com/cms-content/2025/09/AdobeStock_1594642766-1536x838.jpg",
+    },
+];
+
+const icons: Record<string, string> = {
+    leaf: `<svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+  </svg>`,
+    users: `<svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z" />
+  </svg>`,
+    shield: `<svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+  </svg>`,
+};
+---
+
+<WidgetWrapper id="sostenibilidad" containerClass="!pb-0">
+    <!-- Navigation Tabs (Sticky) -->
+    <div
+        class="sticky top-20 z-30 bg-white/98 dark:bg-gray-900/98 backdrop-blur-md -mx-4 px-4 sm:mx-0 sm:px-0 mb-0 border-b border-gray-200 dark:border-gray-700 shadow-sm"
+    >
+        <nav class="flex overflow-x-auto justify-start lg:justify-center gap-2 md:gap-4 py-2 scrollbar-hide">
+            {
+                tabs.map((tab) => (
+                    <button
+                        data-target={tab.id}
+                        class="tab-link whitespace-nowrap px-4 py-3 text-sm md:text-base font-medium transition-all duration-200 relative text-gray-600 dark:text-gray-400 hover:text-emerald-600 dark:hover:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-900/20 rounded-lg"
+                    >
+                        {tab.label}
+                        <div class="tab-indicator absolute bottom-0 left-2 right-2 h-0.5 bg-emerald-600 dark:bg-emerald-400 opacity-0 transition-opacity duration-200 rounded-full" />
+                    </button>
+                ))
+            }
+        </nav>
+    </div>
+
+    <!-- Content Sections -->
+    <div class="divide-y divide-gray-100 dark:divide-gray-800">
+        <!-- PLAN ESG -->
+        <div id="plan" class="content-section scroll-mt-32 py-16 md:py-24">
+            <div
+                class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center"
+            >
+                <div class="space-y-6">
+                    <h2
+                        class="text-5xl font-light text-gray-900 dark:text-white mb-8"
+                    >
+                        Plan ESG 2024-2026
+                    </h2>
+                    <p
+                        class="text-lg text-gray-700 dark:text-gray-300 leading-relaxed"
+                    >
+                        Impulsamos un compromiso real con el medioambiente, la
+                        sociedad y el buen gobierno a través de objetivos claros
+                        y acciones medibles que refuerzan nuestra contribución
+                        al desarrollo sostenible.
+                    </p>
+                    <a
+                        href="/impacto-sostenible/plan-esg"
+                        class="inline-flex items-center gap-2 text-emerald-600 dark:text-emerald-400 font-semibold hover:text-emerald-700 dark:hover:text-emerald-300 transition-colors group"
+                    >
+                        Descubre nuestro plan ESG
+                        <svg
+                            class="w-5 h-5 group-hover:translate-x-1 transition-transform"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                        >
+                            <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                        </svg>
+                    </a>
+                </div>
+                <div class="relative">
+                    <img
+                        src="https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?w=800&h=600&fit=crop"
+                        alt="Plan ESG"
+                        class="w-full h-auto rounded-3xl shadow-lg"
+                        loading="lazy"
+                    />
+                </div>
+            </div>
+        </div>
+
+        <!-- CONTRIBUCIÓN ODS -->
+        <div
+            id="ods"
+            class="content-section scroll-mt-32 py-16 md:py-24 bg-gray-50 dark:bg-gray-800/30"
+        >
+            <div
+                class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center"
+            >
+                <div class="relative lg:order-first">
+                    <img
+                        src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?w=800&h=600&fit=crop"
+                        alt="Objetivos de Desarrollo Sostenible"
+                        class="w-full h-auto rounded-3xl shadow-lg"
+                        loading="lazy"
+                    />
+                </div>
+                <div class="space-y-6">
+                    <h2
+                        class="text-5xl font-light text-gray-900 dark:text-white mb-8"
+                    >
+                        Contribución a los ODS
+                    </h2>
+                    <p
+                        class="text-lg text-gray-700 dark:text-gray-300 leading-relaxed"
+                    >
+                        Alineamos nuestras iniciativas con los Objetivos de
+                        Desarrollo Sostenible de la ONU para impulsar proyectos
+                        con impacto positivo medioambiental, social y económico.
+                        Identificamos los ODS donde aportamos mayor valor y
+                        actuamos bajo los principios del Pacto Mundial para
+                        garantizar transparencia y mejora continua.
+                    </p>
+                    <a
+                        href="/impacto-sostenible/contribucion-ods"
+                        class="inline-flex items-center gap-2 text-emerald-600 dark:text-emerald-400 font-semibold hover:text-emerald-700 dark:hover:text-emerald-300 transition-colors group"
+                    >
+                        Conoce nuestra contribución a los ODS
+                        <svg
+                            class="w-5 h-5 group-hover:translate-x-1 transition-transform"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                        >
+                            <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- ÍNDICES ESG -->
+        <div id="indices" class="content-section scroll-mt-32 py-16 md:py-24">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+                <!-- Texto y CTA a la izquierda -->
+                <div class="space-y-6">
+                    <h2 class="text-5xl font-light text-gray-900 dark:text-white mb-8">
+                        Índices ESG
+                    </h2>
+                    <p class="text-lg text-gray-700 dark:text-gray-300 leading-relaxed">
+                        Nuestros resultados en criterios ambientales, sociales y
+                        de gobernanza están avalados por índices ESG de
+                        referencia, reflejando la transparencia y el rigor de
+                        nuestras prácticas.
+                    </p>
+                    <a
+                        href="/impacto-sostenible/indices-esg"
+                        class="inline-flex items-center gap-2 text-emerald-600 dark:text-emerald-400 font-semibold hover:text-emerald-700 dark:hover:text-emerald-300 transition-colors group"
+                    >
+                        Consulta los índices ESG
+                        <svg
+                            class="w-5 h-5 group-hover:translate-x-1 transition-transform"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                        >
+                            <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                        </svg>
+                    </a>
+                </div>
+                <!-- Logos Grid a la derecha -->
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 flex items-center justify-center shadow-sm border border-gray-100 dark:border-gray-700 aspect-square">
+                        <img
+                            src="https://www.indragroup.com/cms-content/2025/07/LOGOS_DowJones-1-1536x1120.jpg"
+                            alt="Dow Jones"
+                            class="max-h-16 w-auto"
+                            loading="lazy"
+                        />
+                    </div>
+                    <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 flex items-center justify-center shadow-sm border border-gray-100 dark:border-gray-700 aspect-square">
+                        <img
+                            src="https://www.indragroup.com/cms-content/2025/07/LOGOS_ecovadis-2-1536x1120.jpg"
+                            alt="Ecovadis"
+                            class="max-h-16 w-auto"
+                            loading="lazy"
+                        />
+                    </div>
+                    <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 flex items-center justify-center shadow-sm border border-gray-100 dark:border-gray-700 aspect-square">
+                        <img
+                            src="https://www.indragroup.com/cms-content/2025/07/LOGOS_TopEmployer-2-1536x1120.jpg"
+                            alt="Top Employer"
+                            class="max-h-16 w-auto"
+                            loading="lazy"
+                        />
+                    </div>
+                    <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 flex items-center justify-center shadow-sm border border-gray-100 dark:border-gray-700 aspect-square">
+                        <div class="text-xl font-bold text-emerald-600">S&P Global</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- HUELLA DE CARBONO -->
+        <div
+            id="huella"
+            class="content-section scroll-mt-32 py-16 md:py-24 bg-[#0a3d5c] text-white -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8"
+        >
+            <div class="max-w-7xl mx-auto">
+                <div
+                    class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center"
+                >
+                    <div class="space-y-6">
+                        <span
+                            class="text-emerald-400 text-sm font-medium uppercase tracking-wider"
+                            >Huella de carbono</span
+                        >
+                        <h2 class="text-5xl font-light mb-8">
+                            Nuestra hoja de ruta para la descarbonización
+                        </h2>
+                        <p class="text-lg text-gray-300 leading-relaxed">
+                            Nos comprometemos con la reducción progresiva de nuestra
+                            huella de carbono, estableciendo objetivos ambiciosos y
+                            medibles alineados con la ciencia climática.
+                        </p>
+                        <a
+                            href="/impacto-sostenible/impacto-ambiental/huella-de-carbono"
+                            class="inline-flex items-center gap-2 bg-white text-gray-900 px-8 py-4 rounded-lg font-semibold hover:bg-gray-100 transition-colors"
+                        >
+                            Descubre más sobre nuestra huella de carbono
+                            <svg
+                                class="w-5 h-5"
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                            </svg>
+                        </a>
+                    </div>
+                    <div class="relative">
+                        <img
+                            src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=800&h=600&fit=crop"
+                            alt="Huella de Carbono"
+                            class="w-full h-auto rounded-3xl shadow-lg"
+                            loading="lazy"
+                        />
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- LOS 3 PILARES -->
+        <div id="pilares" class="content-section scroll-mt-32 py-16 md:py-24">
+            <div class="space-y-12">
+                <div class="text-center">
+                    <span
+                        class="text-emerald-600 dark:text-emerald-400 text-sm font-medium uppercase tracking-wider"
+                        >Los pilares de la sostenibilidad</span
+                    >
+                    <h2
+                        class="text-5xl font-light text-gray-900 dark:text-white mt-4 mb-6"
+                    >
+                        Tres pilares que integran la sostenibilidad en todo lo
+                        que hacemos
+                    </h2>
+                </div>
+
+                <!-- Pilares Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    {
+                        pilares.map((pilar) => (
+                            <article class="group bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 border border-gray-100 dark:border-gray-700 flex flex-col h-full">
+                                <!-- Image Header -->
+                                <div class="relative h-56 overflow-hidden flex-shrink-0">
+                                    <img 
+                                        src={pilar.image} 
+                                        alt={pilar.title}
+                                        class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                                        loading="lazy"
+                                    />
+                                    <div class={`absolute inset-0 ${pilar.color} opacity-40 group-hover:opacity-50 transition-opacity`}></div>
+                                    <div class="absolute bottom-0 left-0 right-0 p-6">
+                                        <div class="w-12 h-12 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center mb-3">
+                                            <Fragment set:html={icons[pilar.icon]} />
+                                        </div>
+                                        <h3 class="text-2xl font-semibold text-white">
+                                            {pilar.title}
+                                        </h3>
+                                    </div>
+                                </div>
+                                <div class="p-6 flex flex-col flex-grow">
+                                    <p class="text-gray-600 dark:text-gray-400 leading-relaxed mb-6">
+                                        {pilar.description}
+                                    </p>
+                                    <a
+                                        href={pilar.href}
+                                        class="inline-flex items-center gap-2 text-emerald-600 dark:text-emerald-400 font-semibold hover:text-emerald-700 dark:hover:text-emerald-300 transition-colors group/link"
+                                    >
+                                        Ver más
+                                        <svg
+                                            class="w-5 h-5 group-hover/link:translate-x-1 transition-transform"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            viewBox="0 0 24 24"
+                                        >
+                                            <path
+                                                stroke-linecap="round"
+                                                stroke-linejoin="round"
+                                                stroke-width="2"
+                                                d="M17 8l4 4m0 0l-4 4m4-4H3"
+                                            />
+                                        </svg>
+                                    </a>
+                                </div>
+                            </article>
+                        ))
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</WidgetWrapper>
+
+<script>
+    // Scroll Spy Logic
+    document.addEventListener("DOMContentLoaded", () => {
+        const navLinks = document.querySelectorAll(".tab-link");
+        const sections = document.querySelectorAll(".content-section");
+
+        // Click Listener: Smooth Scroll
+        navLinks.forEach((link) => {
+            link.addEventListener("click", () => {
+                const targetId = link.getAttribute("data-target");
+                if (!targetId) return;
+                const targetSection = document.getElementById(targetId);
+
+                if (targetSection) {
+                    const yOffset = -140;
+                    const y =
+                        targetSection.getBoundingClientRect().top +
+                        window.pageYOffset +
+                        yOffset;
+                    window.scrollTo({ top: y, behavior: "smooth" });
+                }
+            });
+        });
+
+        // Intersection Observer
+        const observerOptions = {
+            root: null,
+            rootMargin: "-150px 0px -50% 0px",
+            threshold: 0,
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    navLinks.forEach((link) => {
+                        link.classList.remove(
+                            "text-gray-900",
+                            "dark:text-white",
+                            "font-medium",
+                            "active",
+                        );
+                        link.classList.add(
+                            "text-gray-600",
+                            "dark:text-gray-400",
+                        );
+                        const indicator = link.querySelector(".tab-indicator");
+                        if (indicator)
+                            indicator.classList.remove("opacity-100");
+                    });
+
+                    const activeLink = document.querySelector(
+                        `.tab-link[data-target="${entry.target.id}"]`,
+                    );
+                    if (activeLink) {
+                        activeLink.classList.remove(
+                            "text-gray-600",
+                            "dark:text-gray-400",
+                        );
+                        activeLink.classList.add(
+                            "text-gray-900",
+                            "dark:text-white",
+                            "font-medium",
+                            "active",
+                        );
+                        const indicator =
+                            activeLink.querySelector(".tab-indicator");
+                        if (indicator) indicator.classList.add("opacity-100");
+
+                        const nav = activeLink.closest("nav");
+                        if (nav) {
+                            const navRect = nav.getBoundingClientRect();
+                            const linkRect = activeLink.getBoundingClientRect();
+                            const scrollLeft =
+                                linkRect.left -
+                                navRect.left -
+                                navRect.width / 2 +
+                                linkRect.width / 2 +
+                                nav.scrollLeft;
+                            nav.scrollTo({
+                                left: scrollLeft,
+                                behavior: "smooth",
+                            });
+                        }
+                    }
+                }
+            });
+        }, observerOptions);
+
+        sections.forEach((section) => observer.observe(section));
+    });
+</script>
+
+<style>
+    .scrollbar-hide::-webkit-scrollbar {
+        display: none;
+    }
+    .scrollbar-hide {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+</style>
