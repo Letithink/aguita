@@ -1,0 +1,100 @@
+---
+import { getCollection } from "astro:content";
+import IndraPageLayout from "../../layouts/IndraPageLayout.astro";
+import IndraVisualHero from "../../components/widgets/IndraVisualHero.astro";
+
+export async function getStaticPaths() {
+    const posts = await getCollection("blog");
+    return posts.map((entry) => ({
+        params: { slug: entry.slug },
+        props: { entry },
+    }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await entry.render();
+---
+
+<IndraPageLayout
+    title={entry.data.title}
+    description={entry.data.description}
+    tagline="Blog"
+    breadcrumb={[
+        { label: "Inicio", href: "/" },
+        { label: "Blog", href: "/blog" },
+        { label: "Artículo" },
+    ]}
+>
+    <IndraVisualHero
+        slot="hero"
+        title={entry.data.title}
+        tagline={entry.data.tags?.[0] || "Artículo"}
+        backgroundImage={entry.data.image}
+        showScrollIndicator={false}
+        overlayGradient="from-slate-900/90 via-slate-900/80 to-slate-900/90"
+        height="min-h-[50vh]"
+    />
+
+    <article class="py-16 md:py-24 bg-white">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <header class="mb-12 pb-8 border-b border-gray-100">
+                <div class="flex items-center justify-between flex-wrap gap-4">
+                    <div class="flex items-center gap-3">
+                        <div
+                            class="w-10 h-10 rounded-full bg-[#0f3460] flex items-center justify-center text-white font-bold text-lg"
+                        >
+                            {entry.data.author.charAt(0)}
+                        </div>
+                        <div>
+                            <p class="text-sm font-bold text-[#0f3460]">
+                                {entry.data.author}
+                            </p>
+                            <p class="text-xs text-gray-500">Autor</p>
+                        </div>
+                    </div>
+                    <time class="text-sm text-gray-500 font-medium">
+                        {
+                            entry.data.pubDate.toLocaleDateString("es-ES", {
+                                day: "numeric",
+                                month: "long",
+                                year: "numeric",
+                            })
+                        }
+                    </time>
+                </div>
+            </header>
+
+
+            <div
+                class="prose prose-lg prose-slate prose-headings:font-normal prose-headings:text-[#0f3460] prose-a:text-[#10b981] hover:prose-a:text-[#0a8f63] max-w-none"
+            >
+                <Content />
+            </div>
+
+
+            <div
+                class="mt-16 pt-10 border-t border-gray-200 flex justify-center"
+            >
+                <a
+                    href="/blog"
+                    class="group inline-flex items-center px-6 py-3 border border-gray-300 rounded-full text-gray-700 font-medium hover:bg-gray-50 hover:border-gray-400 transition-all"
+                >
+                    <svg
+                        class="w-4 h-4 mr-2 transform group-hover:-translate-x-1 transition-transform"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                    >
+                        <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                    </svg>
+                    Volver al Blog
+                </a>
+            </div>
+        </div>
+    </article>
+</IndraPageLayout>

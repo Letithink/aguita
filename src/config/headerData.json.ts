@@ -4,6 +4,7 @@ export interface HeaderLinkItem {
   text: string;
   link: string;
   newTab?: boolean;
+  megaMenu?: boolean;
 }
 
 export interface HeaderDropdownItem {
@@ -16,48 +17,24 @@ export type HeaderItem = HeaderLinkItem | HeaderDropdownItem;
 const headerConfig: HeaderItem[] = [
   {
     text: "Grupo",
-    link: "/grupo",
+    link: "/sobre-el-grupo",
+    megaMenu: true,
   },
   {
     text: "Accionistas e Inversores",
-    link: "/investors",
+    link: "/accionistas-e-inversores",
   },
   {
     text: "Tecnologías Transformadoras",
-    dropdown: [
-      {
-        text: "Defence",
-        link: "/defence",
-      },
-      {
-        text: "Air Traffic",
-        link: "/air-traffic",
-      },
-      {
-        text: "Space",
-        link: "/space",
-      },
-      {
-        text: "Mobility",
-        link: "/mobility",
-      },
-      {
-        text: "IndraMind",
-        link: "/indramind",
-      },
-      {
-        text: "Minsait",
-        link: "/minsait",
-      },
-    ],
+    link: "/tecnologias-transformadoras",
   },
   {
     text: "Impacto Sostenible",
-    link: "/sustainability",
+    link: "/impacto-sostenible",
   },
   {
     text: "Talento",
-    link: "/careers",
+    link: "/talento",
   },
   {
     text: "i2i Blog",
@@ -66,7 +43,7 @@ const headerConfig: HeaderItem[] = [
   },
   {
     text: "Prensa",
-    link: "/press",
+    link: "/prensa",
   },
 ];
 

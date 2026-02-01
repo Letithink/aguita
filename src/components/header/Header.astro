@@ -1,5 +1,4 @@
 ---
-
 import headerData from "../../config/headerData.json.ts";
 import NavLink from "./NavLink.astro";
 import MobileNav from "./MobileNav.astro";
@@ -11,16 +10,15 @@ interface Props {
 const { transparent = false } = Astro.props;
 ---
 
-<header 
-  id="main-header" 
+<header
+  id="main-header"
   class="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
   class:list={{
-    'header-transparent': transparent,
-    'text-white': transparent
+    "header-transparent": transparent,
+    "text-white": transparent,
   }}
   data-transparent={transparent}
 >
-
   <div class="bg-indigo-900 text-white py-1 px-4 text-sm">
     <div class="container flex items-center justify-between">
       <div class="flex items-center gap-4">
@@ -44,47 +42,137 @@ const { transparent = false } = Astro.props;
     </div>
   </div>
 
-
   <div class="bg-white py-4 transition-all duration-300">
     <div class="container flex items-center justify-between">
-
       <a href="/" class="flex items-center gap-2">
         <div class="text-2xl font-bold text-indigo-900">INDRA</div>
         <div class="text-sm font-semibold text-gray-600">GROUP</div>
       </a>
 
-
       <nav class="hidden lg:flex items-center gap-6">
-        {headerData.map((item) => (
-          <>
-            {"dropdown" in item ? (
-              <div class="relative group">
-                <button class="px-3 py-2 text-sm font-medium text-gray-700 hover:text-indigo-600 transition-colors flex items-center gap-1">
-                  {item.text}
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-                  </svg>
-                </button>
-                <div class="absolute top-full left-0 mt-2 w-48 bg-white shadow-lg rounded-md py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
-                  {item.dropdown.map((dropdownItem) => (
-                    <a 
-                      href={dropdownItem.link}
-                      target={dropdownItem.newTab ? "_blank" : "_self"}
-                      rel={dropdownItem.newTab ? "noopener noreferrer" : ""}
-                      class="block px-4 py-2 text-sm text-gray-700 hover:bg-indigo-50 hover:text-indigo-600 transition-colors"
+        {
+          headerData.map((item) => (
+            <>
+              {"dropdown" in item ? (
+                <div class="relative group">
+                  <button class="px-3 py-2 text-sm font-medium text-gray-700 hover:text-indigo-600 transition-colors flex items-center gap-1">
+                    {item.text}
+                    <svg
+                      class="w-4 h-4"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
                     >
-                      {dropdownItem.text}
-                    </a>
-                  ))}
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M19 9l-7 7-7-7"
+                      />
+                    </svg>
+                  </button>
+                  <div class="absolute top-full left-0 mt-2 w-48 bg-white shadow-lg rounded-md py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+                    {item.dropdown.map((dropdownItem) => (
+                      <a
+                        href={dropdownItem.link}
+                        target={dropdownItem.newTab ? "_blank" : "_self"}
+                        rel={dropdownItem.newTab ? "noopener noreferrer" : ""}
+                        class="block px-4 py-2 text-sm text-gray-700 hover:bg-indigo-50 hover:text-indigo-600 transition-colors"
+                      >
+                        {dropdownItem.text}
+                      </a>
+                    ))}
+                  </div>
                 </div>
-              </div>
-            ) : (
-              <NavLink navItem={item} />
-            )}
-          </>
-        ))}
-      </nav>
+              ) : "megaMenu" in item && item.megaMenu ? (
+                /* MEGA MENU FOR GRUPO */
+                <div class="relative group">
+                  <button class="px-3 py-2 text-sm font-medium text-gray-700 hover:text-indigo-600 transition-colors flex items-center gap-1">
+                    {item.text}
+                    <svg
+                      class="w-4 h-4"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M19 9l-7 7-7-7"
+                      />
+                    </svg>
+                  </button>
 
+                  <div class="absolute top-full left-0 mt-2 w-[800px] bg-white shadow-xl rounded-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50 p-8 border border-gray-100">
+                    <div class="mb-8 pb-4 border-b border-gray-100">
+                      <a
+                        href="/sobre-el-grupo"
+                        class="inline-flex items-center gap-2 text-xl font-bold text-[#0f3460] hover:text-[#10b981] transition-colors group/link"
+                      >
+                        Grupo
+                        <svg
+                          class="w-5 h-5 transform group-hover/link:translate-x-1 group-hover/link:-translate-y-1 transition-transform"
+                          fill="none"
+                          stroke="currentColor"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M7 17L17 7M17 7H7M17 7V17"
+                          />
+                        </svg>
+                      </a>
+                    </div>
+
+                    <div class="grid grid-cols-4 gap-8">
+                      <div>
+                        <a
+                          href="/valores"
+                          class="text-sm font-bold text-[#0f3460] uppercase tracking-wider hover:text-[#10b981] transition-colors"
+                        >
+                          Valores
+                        </a>
+                      </div>
+
+                      <div>
+                        <a
+                          href="/liderazgo"
+                          class="text-sm font-bold text-[#0f3460] uppercase tracking-wider hover:text-[#10b981] transition-colors"
+                        >
+                          Liderazgo
+                        </a>
+                      </div>
+
+                      <div>
+                        <a
+                          href="/transparencia"
+                          class="text-sm font-bold text-[#0f3460] uppercase tracking-wider hover:text-[#10b981] transition-colors"
+                        >
+                          Compliance
+                        </a>
+                      </div>
+
+                      <div>
+                        <a
+                          href="/donde-estamos"
+                          class="text-sm font-bold text-[#0f3460] uppercase tracking-wider hover:text-[#10b981] transition-colors"
+                        >
+                          Dónde estamos
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                <NavLink navItem={item} />
+              )}
+            </>
+          ))
+        }
+      </nav>
 
       <div class="lg:hidden">
         <MobileNav />

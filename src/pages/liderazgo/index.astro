@@ -1,0 +1,62 @@
+---
+import IndraPageLayout from "../../layouts/IndraPageLayout.astro";
+import IndraVisualHero from "../../components/widgets/IndraVisualHero.astro";
+import NavigationSidebar from "../../components/liderazgo/NavigationSidebar";
+import LeadershipSection from "../../components/liderazgo/LeadershipSection";
+import { profiles, navItems } from "../../data/leadershipData";
+
+const pageTitle = "Liderazgo";
+const pageDescription =
+    "Conoce al equipo que impulsa nuestra estrategia global y asegura el crecimiento sostenible de Indra Group.";
+
+const getProfilesByCategory = (category: string) =>
+    profiles.filter((p) => p.category === category);
+---
+
+<IndraPageLayout
+    title={pageTitle}
+    description={pageDescription}
+    tagline="Gobierno Corporativo"
+    breadcrumb={[
+        { label: "Inicio", href: "/" },
+        { label: "Grupo", href: "/sobre-el-grupo" },
+        { label: "Liderazgo" },
+    ]}
+>
+    <IndraVisualHero
+        slot="hero"
+        title="Nuestro Liderazgo"
+        tagline=""
+        showTagline={false}
+        backgroundImage="https://images.unsplash.com/photo-1556761175-4b46a572b786?w=1920&q=80"
+        showScrollIndicator={true}
+        overlayGradient="from-slate-900/80 via-slate-800/60 to-slate-900/70"
+        height="min-h-[60vh]"
+    />
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 relative">
+            <div class="lg:col-span-3">
+                <NavigationSidebar client:load items={navItems} />
+            </div>
+
+            <div class="lg:col-span-9">
+                {
+                    navItems.map((item) => {
+                        const sectionProfiles = getProfilesByCategory(item.id);
+                        if (sectionProfiles.length === 0) return null;
+
+                        return (
+                            <LeadershipSection
+                                client:visible
+                                id={item.id}
+                                title={item.label}
+                                profiles={sectionProfiles}
+                            />
+                        );
+                    })
+                }
+            </div>
+        </div>
+    </div>
+</IndraPageLayout>

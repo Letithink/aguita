@@ -1,0 +1,326 @@
+---
+import IndraPageLayout from "../../layouts/IndraPageLayout.astro";
+import IndraVisualHero from "../../components/widgets/IndraVisualHero.astro";
+
+const pageTitle = "Donde Estamos";
+const pageDescription =
+    "Con más de 60.000 profesionales y oficinas en 46 países, nuestra red une cinco continentes.";
+
+const regions = [
+    {
+        name: "Europa",
+        countries: [
+            "Alemania",
+            "Reino Unido",
+            "Italia",
+            "Noruega",
+            "Portugal",
+            "Polonia",
+            "Irlanda",
+            "España",
+        ],
+    },
+    {
+        name: "América Latina",
+        countries: [
+            "Argentina",
+            "Brasil",
+            "Chile",
+            "Colombia",
+            "Ecuador",
+            "México",
+            "Panamá",
+            "Perú",
+            "Rep. Dominicana",
+        ],
+    },
+    {
+        name: "América del Norte",
+        countries: ["USA", "Canadá"],
+    },
+    {
+        name: "Otras geografías",
+        countries: ["Oriente Medio", "África", "Asia"],
+    },
+];
+---
+
+<IndraPageLayout
+    title={pageTitle}
+    description={pageDescription}
+    tagline="Presencia Global"
+    breadcrumb={[{ label: "Inicio", href: "/" }, { label: "Donde Estamos" }]}
+    fullWidthContent={true}
+>
+    <IndraVisualHero
+        slot="hero"
+        title="Donde estamos"
+        tagline=""
+        showTagline={false}
+        backgroundImage="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1920&q=80"
+        showScrollIndicator={true}
+        overlayGradient="from-slate-900/70 via-blue-900/50 to-slate-900/60"
+        height="min-h-[60vh]"
+    />
+
+    <section id="statement" class="py-16 md:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div
+                class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start"
+            >
+                <div>
+                    <p
+                        class="text-lg md:text-xl lg:text-2xl leading-relaxed text-gray-900 font-light max-w-lg"
+                    >
+                        Con más de 60.000 profesionales y oficinas en 46 países,
+                        nuestra red une cinco continentes y ofrece la solidez de
+                        una multinacional con la cercanía de un socio local.
+                    </p>
+                </div>
+
+                <div class="lg:border-l lg:border-gray-300 lg:pl-12 space-y-6">
+                    <p class="text-lg leading-relaxed text-gray-600">
+                        Cada sede lleva nuestro compromiso con la innovación
+                        responsable y las personas al centro de la acción,
+                        impulsando la transformación de clientes en más de 140
+                        mercados.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="regiones" class="py-16 md:py-24 bg-[#EAE7E0]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+                {
+                    regions.map((region) => (
+                        <div class="region-card">
+                            <h3 class="text-2xl font-normal text-[#0f3460] mb-6 pb-4 border-b-2 border-[#10b981]">
+                                {region.name}
+                            </h3>
+                            <ul class="space-y-3">
+                                {region.countries.map((country) => (
+                                    <li class="text-gray-700 hover:text-[#10b981] transition-colors cursor-pointer flex items-center gap-2">
+                                        <svg
+                                            class="w-4 h-4 text-[#10b981]"
+                                            fill="currentColor"
+                                            viewBox="0 0 20 20"
+                                        >
+                                            <path
+                                                fill-rule="evenodd"
+                                                d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z"
+                                                clip-rule="evenodd"
+                                            />
+                                        </svg>
+                                        {country}
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                    ))
+                }
+            </div>
+        </div>
+    </section>
+
+    <section id="cta" class="cta-section">
+        <div class="cta-card">
+            <a class="cta-card__wrapper" href="#oficinas">
+                <figure class="cta-card__figure">
+                    <img
+                        src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=1920&q=80"
+                        alt="Oficinas globales"
+                        class="cta-image"
+                        loading="lazy"
+                    />
+                    <div class="cta-overlay"></div>
+                </figure>
+
+                <div class="cta-card__content">
+                    <h2 class="cta-card__title">
+                        Una red de oficinas repartidas en 46 países de los 5
+                        continentes
+                    </h2>
+                    <span class="cta-card__link">
+                        Ir al listado de oficinas
+                        <svg
+                            class="cta-arrow"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                        >
+                            <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                        </svg>
+                    </span>
+                </div>
+            </a>
+        </div>
+    </section>
+</IndraPageLayout>
+
+<style>
+    .region-card {
+        padding: 1.5rem;
+        background: white;
+        border-radius: 1rem;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        transition:
+            transform 0.3s ease,
+            box-shadow 0.3s ease;
+    }
+
+    .region-card:hover {
+        transform: translateY(-4px);
+        box-shadow:
+            0 10px 25px -5px rgba(0, 0, 0, 0.1),
+            0 8px 10px -6px rgba(0, 0, 0, 0.1);
+    }
+
+    .cta-section {
+        padding: 0;
+        margin: 0;
+        background: transparent;
+        width: 100%;
+    }
+
+    .cta-card {
+        position: relative;
+        width: 100%;
+        min-height: 450px;
+        overflow: hidden;
+    }
+
+    .cta-card__wrapper {
+        display: block;
+        position: relative;
+        width: 100%;
+        height: 100%;
+        min-height: 450px;
+        text-decoration: none;
+    }
+
+    .cta-card__figure {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+    }
+
+    .cta-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: grayscale(100%);
+        transition:
+            transform 0.8s ease,
+            filter 0.5s ease;
+    }
+
+    .cta-card__wrapper:hover .cta-image {
+        transform: scale(1.03);
+        filter: grayscale(50%);
+    }
+
+    .cta-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+            to right,
+            rgba(0, 49, 69, 0.95) 0%,
+            rgba(0, 49, 69, 0.7) 50%,
+            transparent 100%
+        );
+    }
+
+    .cta-card__content {
+        position: absolute;
+        top: 50%;
+        left: 0;
+        transform: translateY(-50%);
+        padding: 3rem 4rem;
+        max-width: 600px;
+        z-index: 2;
+    }
+
+    .cta-card__title {
+        color: #ffffff;
+        font-size: 2.5rem;
+        font-weight: 300;
+        line-height: 1.3;
+        margin: 0 0 1.5rem 0;
+    }
+
+    .cta-card__link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.75rem;
+        color: #ffffff;
+        font-size: 0.875rem;
+        font-weight: 500;
+        border: 2px solid #ffffff;
+        padding: 0.75rem 1.5rem;
+        transition: all 0.3s ease;
+    }
+
+    .cta-card__wrapper:hover .cta-card__link {
+        background: #ffffff;
+        color: #003145;
+    }
+
+    .cta-arrow {
+        width: 1.25rem;
+        height: 1.25rem;
+        transition: transform 0.3s ease;
+    }
+
+    .cta-card__wrapper:hover .cta-arrow {
+        transform: translateX(4px);
+    }
+
+    @media (max-width: 768px) {
+        .cta-card__content {
+            padding: 2rem;
+            max-width: 100%;
+        }
+        .cta-card__title {
+            font-size: 1.75rem;
+        }
+        .cta-overlay {
+            background: rgba(0, 49, 69, 0.85);
+        }
+    }
+
+    /* Animations */
+    @keyframes fade-in-up {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    section {
+        opacity: 0;
+        animation: fade-in-up 0.8s ease-out forwards;
+    }
+
+    section:nth-child(1) {
+        animation-delay: 0.1s;
+    }
+    section:nth-child(2) {
+        animation-delay: 0.2s;
+    }
+    section:nth-child(3) {
+        animation-delay: 0.3s;
+    }
+</style>

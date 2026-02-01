@@ -1,0 +1,793 @@
+---
+
+import { getCollection } from "astro:content";
+import IndraPageLayout from "../../layouts/IndraPageLayout.astro";
+import IndraVisualHero from "../../components/widgets/IndraVisualHero.astro";
+
+const allPosts = await getCollection("blog");
+allPosts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+
+const defencePosts = allPosts.filter((post) =>
+    post.data.tags?.includes("Defence"),
+);
+const airTrafficPosts = allPosts.filter((post) =>
+    post.data.tags?.includes("Air Traffic"),
+);
+const spacePosts = allPosts.filter((post) => post.data.tags?.includes("Space"));
+const mobilityPosts = allPosts.filter((post) =>
+    post.data.tags?.includes("Mobility"),
+);
+
+const pageTitle = "i2i Blog";
+const pageDescription = "insights 2 impact: la voz de Indra Group";
+---
+
+<IndraPageLayout
+    title={pageTitle}
+    description={pageDescription}
+    tagline="Blog"
+    breadcrumb={[{ label: "Inicio", href: "/" }, { label: "i2i Blog" }]}
+    fullWidthContent={true}
+>
+    <IndraVisualHero
+        slot="hero"
+        title="i2i Blog"
+        tagline=""
+        showTagline={false}
+        backgroundImage="https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2072&auto=format&fit=crop"
+        showScrollIndicator={true}
+        overlayGradient="from-slate-900/80 via-indigo-900/70 to-slate-900/80"
+        height="min-h-[50vh]"
+    />
+
+ 
+    <section class="py-12 md:py-16 bg-white border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16">
+                <!-- Left Column -->
+                <div>
+                    <h2
+                        class="text-xl md:text-2xl font-normal text-slate-800 leading-relaxed"
+                    >
+                        insights 2 impact: la voz de Indra Group
+                    </h2>
+                </div>
+
+                <div
+                    class="flex items-center lg:border-l lg:border-gray-300 lg:pl-12"
+                >
+                    <p
+                        class="text-base md:text-lg text-gray-700 leading-relaxed"
+                    >
+                        Sumérgete en nuestras historias y descubre lo que está
+                        dando forma a nuestro futuro y marcando la diferencia.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Navigation  -->
+    <div
+        class="sticky top-20 z-30 bg-white/98 backdrop-blur-md border-b border-gray-200 shadow-sm"
+    >
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <nav
+                class="flex overflow-x-auto justify-start lg:justify-center gap-2 md:gap-6 py-3 scrollbar-hide"
+            >
+                <button
+                    data-target="defence"
+                    class="tab-link whitespace-nowrap px-4 py-2 text-sm md:text-base font-medium transition-all duration-200 relative text-gray-600 hover:text-[#0f3460] hover:bg-gray-50 rounded-lg"
+                >
+                    Defence
+                    <div
+                        class="tab-indicator absolute bottom-0 left-2 right-2 h-0.5 bg-[#0f3460] opacity-0 transition-opacity duration-200 rounded-full"
+                    >
+                    </div>
+                </button>
+                <button
+                    data-target="air-traffic"
+                    class="tab-link whitespace-nowrap px-4 py-2 text-sm md:text-base font-medium transition-all duration-200 relative text-gray-600 hover:text-[#0f3460] hover:bg-gray-50 rounded-lg"
+                >
+                    Air Traffic
+                    <div
+                        class="tab-indicator absolute bottom-0 left-2 right-2 h-0.5 bg-[#0f3460] opacity-0 transition-opacity duration-200 rounded-full"
+                    >
+                    </div>
+                </button>
+                <button
+                    data-target="space"
+                    class="tab-link whitespace-nowrap px-4 py-2 text-sm md:text-base font-medium transition-all duration-200 relative text-gray-600 hover:text-[#0f3460] hover:bg-gray-50 rounded-lg"
+                >
+                    Space
+                    <div
+                        class="tab-indicator absolute bottom-0 left-2 right-2 h-0.5 bg-[#0f3460] opacity-0 transition-opacity duration-200 rounded-full"
+                    >
+                    </div>
+                </button>
+                <button
+                    data-target="mobility"
+                    class="tab-link whitespace-nowrap px-4 py-2 text-sm md:text-base font-medium transition-all duration-200 relative text-gray-600 hover:text-[#0f3460] hover:bg-gray-50 rounded-lg"
+                >
+                    Mobility
+                    <div
+                        class="tab-indicator absolute bottom-0 left-2 right-2 h-0.5 bg-[#0f3460] opacity-0 transition-opacity duration-200 rounded-full"
+                    >
+                    </div>
+                </button>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Defence Section -->
+    <section
+        id="defence"
+        class="content-section scroll-mt-32 py-16 md:py-20 bg-white"
+    >
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="press-header">
+                <h2 class="press-section-title">Defence</h2>
+                <div class="flex gap-3">
+                    <button
+                        type="button"
+                        class="press-nav-arrow"
+                        aria-label="Al anterior"
+                        data-carousel="defence"
+                        data-direction="prev"
+                    >
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            ><polyline points="15 18 9 12 15 6"></polyline></svg
+                        >
+                    </button>
+                    <button
+                        type="button"
+                        class="press-nav-arrow"
+                        aria-label="Al siguiente"
+                        data-carousel="defence"
+                        data-direction="next"
+                    >
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        >
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="press-carousel" id="defence-carousel">
+                {
+                    defencePosts.map((post) => (
+                        <article class="press-card">
+                            <div class="press-image-wrapper">
+                                <img
+                                    src={post.data.image}
+                                    alt={post.data.title}
+                                    class="press-image"
+                                    loading="lazy"
+                                />
+                                <div class="absolute top-4 left-4 bg-white px-3 py-1 text-xs font-bold uppercase tracking-wider text-gray-900">
+                                    {post.data.tags?.[0]}
+                                </div>
+                            </div>
+                            <div class="press-content">
+                                <time class="press-date">
+                                    {post.data.pubDate
+                                        .toLocaleDateString("es-ES", {
+                                            day: "2-digit",
+                                            month: "2-digit",
+                                            year: "numeric",
+                                        })
+                                        .replace(/\//g, " . ")}
+                                </time>
+                                <h3 class="press-title">{post.data.title}</h3>
+                                <a
+                                    href={`/blog/${post.slug}`}
+                                    class="press-link"
+                                >
+                                    Ver artículo
+                                </a>
+                            </div>
+                        </article>
+                    ))
+                }
+            </div>
+        </div>
+    </section>
+
+    <!-- Air Traffic Section -->
+    <section
+        id="air-traffic"
+        class="content-section scroll-mt-32 py-16 md:py-20 bg-white"
+    >
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="press-header">
+                <h2 class="press-section-title">Air Traffic</h2>
+                <div class="flex gap-3">
+                    <button
+                        type="button"
+                        class="press-nav-arrow"
+                        aria-label="Al anterior"
+                        data-carousel="air-traffic"
+                        data-direction="prev"
+                    >
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            ><polyline points="15 18 9 12 15 6"></polyline></svg
+                        >
+                    </button>
+                    <button
+                        type="button"
+                        class="press-nav-arrow"
+                        aria-label="Al siguiente"
+                        data-carousel="air-traffic"
+                        data-direction="next"
+                    >
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        >
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="press-carousel" id="air-traffic-carousel">
+                {
+                    airTrafficPosts.map((post) => (
+                        <article class="press-card">
+                            <div class="press-image-wrapper">
+                                <img
+                                    src={post.data.image}
+                                    alt={post.data.title}
+                                    class="press-image"
+                                    loading="lazy"
+                                />
+                                <div class="absolute top-4 left-4 bg-white px-3 py-1 text-xs font-bold uppercase tracking-wider text-gray-900">
+                                    {post.data.tags?.[0]}
+                                </div>
+                            </div>
+                            <div class="press-content">
+                                <time class="press-date">
+                                    {post.data.pubDate
+                                        .toLocaleDateString("es-ES", {
+                                            day: "2-digit",
+                                            month: "2-digit",
+                                            year: "numeric",
+                                        })
+                                        .replace(/\//g, " . ")}
+                                </time>
+                                <h3 class="press-title">{post.data.title}</h3>
+                                <a
+                                    href={`/blog/${post.slug}`}
+                                    class="press-link"
+                                >
+                                    Ver artículo
+                                </a>
+                            </div>
+                        </article>
+                    ))
+                }
+            </div>
+        </div>
+    </section>
+
+    <!-- Space Section -->
+    <section
+        id="space"
+        class="content-section scroll-mt-32 py-16 md:py-20 bg-white"
+    >
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="press-header">
+                <h2 class="press-section-title">Space</h2>
+                <div class="flex gap-3">
+                    <button
+                        type="button"
+                        class="press-nav-arrow"
+                        aria-label="Al anterior"
+                        data-carousel="space"
+                        data-direction="prev"
+                    >
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            ><polyline points="15 18 9 12 15 6"></polyline></svg
+                        >
+                    </button>
+                    <button
+                        type="button"
+                        class="press-nav-arrow"
+                        aria-label="Al siguiente"
+                        data-carousel="space"
+                        data-direction="next"
+                    >
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        >
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="press-carousel" id="space-carousel">
+                {
+                    spacePosts.map((post) => (
+                        <article class="press-card">
+                            <div class="press-image-wrapper">
+                                <img
+                                    src={post.data.image}
+                                    alt={post.data.title}
+                                    class="press-image"
+                                    loading="lazy"
+                                />
+                                <div class="absolute top-4 left-4 bg-white px-3 py-1 text-xs font-bold uppercase tracking-wider text-gray-900">
+                                    {post.data.tags?.[0]}
+                                </div>
+                            </div>
+                            <div class="press-content">
+                                <time class="press-date">
+                                    {post.data.pubDate
+                                        .toLocaleDateString("es-ES", {
+                                            day: "2-digit",
+                                            month: "2-digit",
+                                            year: "numeric",
+                                        })
+                                        .replace(/\//g, " . ")}
+                                </time>
+                                <h3 class="press-title">{post.data.title}</h3>
+                                <a
+                                    href={`/blog/${post.slug}`}
+                                    class="press-link"
+                                >
+                                    Ver artículo
+                                </a>
+                            </div>
+                        </article>
+                    ))
+                }
+            </div>
+        </div>
+    </section>
+
+    <!-- Mobility Section -->
+    <section
+        id="mobility"
+        class="content-section scroll-mt-32 py-16 md:py-20 bg-white"
+    >
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="press-header">
+                <h2 class="press-section-title">Mobility</h2>
+                <div class="flex gap-3">
+                    <button
+                        type="button"
+                        class="press-nav-arrow"
+                        aria-label="Al anterior"
+                        data-carousel="mobility"
+                        data-direction="prev"
+                    >
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            ><polyline points="15 18 9 12 15 6"></polyline></svg
+                        >
+                    </button>
+                    <button
+                        type="button"
+                        class="press-nav-arrow"
+                        aria-label="Al siguiente"
+                        data-carousel="mobility"
+                        data-direction="next"
+                    >
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        >
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="press-carousel" id="mobility-carousel">
+                {
+                    mobilityPosts.map((post) => (
+                        <article class="press-card">
+                            <div class="press-image-wrapper">
+                                <img
+                                    src={post.data.image}
+                                    alt={post.data.title}
+                                    class="press-image"
+                                    loading="lazy"
+                                />
+                                <div class="absolute top-4 left-4 bg-white px-3 py-1 text-xs font-bold uppercase tracking-wider text-gray-900">
+                                    {post.data.tags?.[0]}
+                                </div>
+                            </div>
+                            <div class="press-content">
+                                <time class="press-date">
+                                    {post.data.pubDate
+                                        .toLocaleDateString("es-ES", {
+                                            day: "2-digit",
+                                            month: "2-digit",
+                                            year: "numeric",
+                                        })
+                                        .replace(/\//g, " . ")}
+                                </time>
+                                <h3 class="press-title">{post.data.title}</h3>
+                                <a
+                                    href={`/blog/${post.slug}`}
+                                    class="press-link"
+                                >
+                                    Ver artículo
+                                </a>
+                            </div>
+                        </article>
+                    ))
+                }
+            </div>
+        </div>
+    </section>
+
+    <script>
+        document.addEventListener("astro:page-load", () => {
+            initBlogCarousels();
+            initTabNavigation();
+        });
+
+        document.addEventListener("DOMContentLoaded", () => {
+            initBlogCarousels();
+            initTabNavigation();
+        });
+
+        function initBlogCarousels() {
+            const carousels = ["defence", "air-traffic", "space", "mobility"];
+
+            carousels.forEach((carouselId) => {
+                const container = document.getElementById(
+                    `${carouselId}-carousel`,
+                );
+                const prevBtn = document.querySelector(
+                    `[data-carousel="${carouselId}"][data-direction="prev"]`,
+                );
+                const nextBtn = document.querySelector(
+                    `[data-carousel="${carouselId}"][data-direction="next"]`,
+                );
+
+                if (!container || !prevBtn || !nextBtn) return;
+
+                prevBtn.addEventListener("click", () => {
+                    const itemWidth =
+                        container.querySelector("article")?.clientWidth || 300;
+                    container.scrollBy({
+                        left: -(itemWidth + 32),
+                        behavior: "smooth",
+                    });
+                });
+
+                nextBtn.addEventListener("click", () => {
+                    const itemWidth =
+                        container.querySelector("article")?.clientWidth || 300;
+                    container.scrollBy({
+                        left: itemWidth + 32,
+                        behavior: "smooth",
+                    });
+                });
+            });
+        }
+
+        function initTabNavigation() {
+            const tabs = document.querySelectorAll<HTMLElement>(".tab-link");
+            const sections =
+                document.querySelectorAll<HTMLElement>(".content-section");
+
+            // Set first tab as active by default
+            if (tabs.length > 0) {
+                tabs[0].classList.add("active");
+                const indicator =
+                    tabs[0].querySelector<HTMLElement>(".tab-indicator");
+                if (indicator) {
+                    indicator.style.opacity = "1";
+                }
+            }
+
+            tabs.forEach((tab) => {
+                tab.addEventListener("click", () => {
+                    const targetId = tab.getAttribute("data-target");
+                    if (!targetId) return;
+
+                    const targetSection = document.getElementById(targetId);
+
+                    // Remove active state from all tabs
+                    tabs.forEach((t) => {
+                        t.classList.remove("active");
+                        const ind =
+                            t.querySelector<HTMLElement>(".tab-indicator");
+                        if (ind) ind.style.opacity = "0";
+                    });
+
+                    // Add active state to clicked tab
+                    tab.classList.add("active");
+                    const indicator =
+                        tab.querySelector<HTMLElement>(".tab-indicator");
+                    if (indicator) {
+                        indicator.style.opacity = "1";
+                    }
+
+                    // Scroll to section
+                    if (targetSection) {
+                        const offset = 100;
+                        const elementPosition =
+                            targetSection.getBoundingClientRect().top;
+                        const offsetPosition =
+                            elementPosition + window.pageYOffset - offset;
+
+                        window.scrollTo({
+                            top: offsetPosition,
+                            behavior: "smooth",
+                        });
+                    }
+                });
+            });
+
+            // Intersection Observer for automatic tab activation on scroll
+            const observerOptions = {
+                root: null,
+                rootMargin: "-20% 0px -70% 0px",
+                threshold: 0,
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        const sectionId = entry.target.getAttribute("id");
+                        if (!sectionId) return;
+
+                        const correspondingTab =
+                            document.querySelector<HTMLElement>(
+                                `[data-target="${sectionId}"]`,
+                            );
+
+                        if (correspondingTab) {
+                            tabs.forEach((t) => {
+                                t.classList.remove("active");
+                                const ind =
+                                    t.querySelector<HTMLElement>(
+                                        ".tab-indicator",
+                                    );
+                                if (ind) ind.style.opacity = "0";
+                            });
+
+                            correspondingTab.classList.add("active");
+                            const indicator =
+                                correspondingTab.querySelector<HTMLElement>(
+                                    ".tab-indicator",
+                                );
+                            if (indicator) {
+                                indicator.style.opacity = "1";
+                            }
+                        }
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach((section) => observer.observe(section));
+        }
+    </script>
+</IndraPageLayout>
+
+<style>
+    .press-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 3rem;
+    }
+
+    .press-section-title {
+        font-size: 1.875rem;
+        font-weight: 300;
+        color: #0f3460;
+    }
+
+    @media (min-width: 768px) {
+        .press-section-title {
+            font-size: 2.25rem;
+        }
+    }
+
+    .press-nav-arrow {
+        width: 2.75rem;
+        height: 2.75rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        border: 1.5px solid #0f3460;
+        background-color: transparent;
+        color: #0f3460;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .press-nav-arrow:hover {
+        background-color: #0f3460;
+        color: white;
+        transform: scale(1.05);
+    }
+
+    .press-carousel {
+        display: flex;
+        gap: 2rem;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+        padding-bottom: 1rem;
+        scroll-padding: 0 1rem;
+    }
+
+    .press-carousel::-webkit-scrollbar {
+        display: none;
+    }
+
+    .press-card {
+        flex: none;
+        width: 85%;
+        scroll-snap-align: start;
+    }
+
+    @media (min-width: 640px) {
+        .press-card {
+            width: 70%;
+        }
+    }
+
+    @media (min-width: 768px) {
+        .press-card {
+            width: 45%;
+        }
+    }
+
+    @media (min-width: 1024px) {
+        .press-card {
+            width: 30%;
+        }
+    }
+
+    .press-image-wrapper {
+        position: relative;
+        overflow: hidden;
+        border-radius: 1rem;
+        margin-bottom: 1.5rem;
+        box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+    }
+
+    .press-image {
+        width: 100%;
+        height: 16rem;
+        object-fit: cover;
+        transition: transform 0.7s;
+    }
+
+    .press-card:hover .press-image {
+        transform: scale(1.05);
+    }
+
+    .press-content {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    .press-date {
+        font-size: 0.875rem;
+        color: #9ca3af;
+        display: block;
+        font-weight: 500;
+    }
+
+    .press-title {
+        font-size: 1.25rem;
+        color: #0f3460;
+        font-weight: 400;
+        line-height: 1.375;
+        transition: color 0.2s;
+    }
+
+    .press-title:hover {
+        color: #10b981;
+    }
+
+    .press-link {
+        display: inline-block;
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: #0f3460;
+        transition: color 0.2s;
+        border-bottom: 1px solid #0f3460;
+        padding-bottom: 0.125rem;
+    }
+
+    .press-link:hover {
+        color: #10b981;
+        border-bottom-color: #10b981;
+    }
+
+    .scrollbar-hide {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+
+    .scrollbar-hide::-webkit-scrollbar {
+        display: none;
+    }
+
+    .tab-link.active {
+        color: #0f3460;
+        background-color: #f9fafb;
+    }
+</style>

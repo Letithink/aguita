@@ -3,6 +3,7 @@
 import BaseLayout from "./BaseLayout.astro";
 import Header from "../components/header/Header.astro";
 import Footer from "../components/footer/Footer.astro";
+import TechFutureBanner from "../components/sections/TechFutureBanner.astro";
 
 interface Props {
   title: string;
@@ -143,6 +144,10 @@ const hasCustomHero = Astro.slots.has("hero");
       </section>
     )}
   </main>
+  
+
+  <!-- Tech for the future Banner -->
+  <TechFutureBanner />
   
   <Footer />
   
