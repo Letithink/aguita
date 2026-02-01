@@ -41,6 +41,7 @@ const noticias = [
         { label: "Inicio", href: "/" },
         { label: "Impacto Sostenible" },
     ]}
+    fullWidthContent={true}
 >
     <!-- Hero Visual -->
     <IndraVisualHero
@@ -55,7 +56,10 @@ const noticias = [
     />
 
     <!-- Statement Section -->
-    <section id="statement" class="py-16 md:py-24 bg-white dark:bg-gray-900">
+    <section
+        id="statement"
+        class="pt-12 pb-16 md:pt-24 md:pb-24 bg-white dark:bg-gray-900"
+    >
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div
                 class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start"
@@ -85,14 +89,18 @@ const noticias = [
                     </p>
                 </div>
             </div>
-
-            <!-- Documentos -->
-            <DocumentsDownload class="mt-16" />
         </div>
     </section>
 
     <!-- Tabs de Sostenibilidad -->
     <IndraSustainabilityTabs />
+
+    <!-- Documentos -->
+    <section class="py-16 md:py-24 bg-white dark:bg-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <DocumentsDownload />
+        </div>
+    </section>
 
     <!-- Noticias Relacionadas con nuevo diseño -->
     <section class="py-16 md:py-24" style="background-color: #e8e5df;">

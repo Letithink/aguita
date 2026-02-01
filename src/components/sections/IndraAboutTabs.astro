@@ -218,23 +218,44 @@ const pilaresList = [
         </div>
       </div>
       <!-- VALORES -->
-      <div id="valores" class="content-section scroll-mt-32 py-16 md:py-24 bg-gray-50 dark:bg-gray-800/30">
-        <div class="space-y-12">
-          <div>
-            <h2 class="text-5xl font-light text-gray-900 dark:text-white mb-6">
-              Nuestros Valores
-            </h2>
-            <p class="text-lg text-gray-700 dark:text-gray-300 leading-relaxed max-w-3xl">
-              Los valores que guían nuestro trabajo diario y definen nuestra cultura corporativa.
-            </p>
-          </div>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {valores.map((valor) => (
-              <div class="space-y-3">
-                <h3 class="text-2xl font-normal text-gray-900 dark:text-white">{valor.title}</h3>
-                <p class="text-base text-gray-700 dark:text-gray-300 leading-relaxed">{valor.description}</p>
+      <div id="valores" class="content-section scroll-mt-32 bg-[#e8e5df] dark:bg-gray-800/50 -mx-4 sm:-mx-6 lg:-mx-8">
+        <div class="py-16 md:py-24">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+              <!-- Left Content -->
+              <div class="space-y-8">
+                <div class="space-y-6">
+                  <span class="text-sm font-medium text-[#0a3d5c] dark:text-indigo-300 tracking-wide">
+                    Nuestros valores
+                  </span>
+                  <h2 class="text-4xl md:text-5xl font-light text-gray-900 dark:text-white leading-tight">
+                    Lo que nos mueve
+                  </h2>
+                  <p class="text-base md:text-lg text-gray-800 dark:text-gray-300 leading-relaxed max-w-xl">
+                    Los valores que compartimos son el cimiento de nuestra cultura y el motor de todo lo que hacemos. 
+                    Innovamos con propósito, actuamos con compromiso, colaboramos con foco y nos anticipamos al 
+                    futuro para seguir construyendo un mundo más seguro, digital y conectado.
+                  </p>
+                </div>
+                <div>
+                  <a 
+                    href="/valores" 
+                    class="inline-block bg-[#0a3d5c] dark:bg-[#0d5570] text-white px-8 py-4 rounded-lg text-base font-medium hover:bg-[#0a3d5c]/90 dark:hover:bg-[#0d5570]/90 transition-colors shadow-md"
+                  >
+                    Descubre nuestros valores
+                  </a>
+                </div>
               </div>
-            ))}
+              <!-- Right Image -->
+              <div class="relative">
+                <img 
+                  src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=800&h=600&fit=crop" 
+                  alt="Visión Tecnológica" 
+                  class="w-full h-auto rounded-3xl shadow-2xl object-cover"
+                  loading="lazy"
+                />
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -279,9 +300,10 @@ const pilaresList = [
         </div>
       </div>
       <!-- MARCAS -->
-      <div id="marcas" class="content-section scroll-mt-32 py-16 md:py-24 bg-[#e8e5df] dark:bg-gray-800/50">
-        <div class="max-w-7xl mx-auto">
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+      <div id="marcas" class="content-section scroll-mt-32 bg-[#e8e5df] dark:bg-gray-800/50 -mx-4 sm:-mx-6 lg:-mx-8">
+        <div class="py-16 md:py-24">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
             <!-- Left Content -->
             <div class="space-y-8">
               <h2 class="text-5xl font-light text-gray-900 dark:text-white leading-tight mb-8">
@@ -319,6 +341,7 @@ const pilaresList = [
                 </div>
               </div>
             </div>
+          </div>
           </div>
         </div>
       </div>

@@ -1,5 +1,4 @@
 ---
-
 import IndraPageLayout from "../../layouts/IndraPageLayout.astro";
 import IndraVisualHero from "../../components/widgets/IndraVisualHero.astro";
 import IndraServices from "../../components/sections/IndraServices.astro";
@@ -10,14 +9,13 @@ const pageDescription =
     "Indra Group es una compañía global de referencia en los sectores de Defensa, Aeroespacio y Tecnologías Digitales Avanzadas.";
 ---
 
-
 <IndraPageLayout
     title={pageTitle}
     description={pageDescription}
     tagline="Grupo"
     breadcrumb={[{ label: "Inicio", href: "/" }, { label: "Grupo" }]}
+    fullWidthContent={true}
 >
-
     <IndraVisualHero
         slot="hero"
         title="Tech for the future"
@@ -28,7 +26,6 @@ const pageDescription =
         overlayGradient="from-gray-900/40 via-gray-900/30 to-gray-900/50"
         height="min-h-[60vh]"
     />
-
 
     <section id="about" class="py-16 md:py-24 bg-white dark:bg-gray-900">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -154,9 +151,7 @@ const pageDescription =
         </div>
     </section>
 
-
     <IndraAboutTabs />
-
 
     <section class="py-16 md:py-24 bg-white dark:bg-gray-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
