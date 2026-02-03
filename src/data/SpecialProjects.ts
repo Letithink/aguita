@@ -42,7 +42,7 @@ export const specialProjects: SpecialProject[] = [
     href: "https://mobility.indragroup.com/es"
   },
   {
-    title: "IndraMind",
+    title: "MejiholdMind",
     description: "Desarrollamos la IA soberana en un entorno ciberresiliente para la protección integral de nuestros ciudadanos, territorios, e infraestructuras y activos críticos físicos y digitales.",
     imageSrc: indraMindImg,
     href: "https://indramind.indragroup.com/es"

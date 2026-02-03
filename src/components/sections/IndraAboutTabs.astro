@@ -37,6 +37,7 @@ const pilaresList = [
     title: 'La espina dorsal de nuestro liderazgo',
     description: 'Con una visión clara del futuro, impulsamos el desarrollo de tecnologías soberanas más inteligentes, colaborativas, conectadas y sostenibles. Nuestro compromiso con la innovación se articula en torno a cinco palancas estratégicas que nos permiten anticipar retos, generar valor y liderar la transformación.',
     label: 'Tecnologías Transformadoras',
+    href: '/tecnologias-transformadoras',
     image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&h=600&fit=crop'
   },
   {
@@ -44,6 +45,7 @@ const pilaresList = [
     title: 'Cuidamos lo que hacemos y cómo lo hacemos',
     description: 'Inspirados por los Objetivos de Desarrollo Sostenible, nos hemos impuesto cuatro compromisos claros de responsabilidad medioambiental, social y de buen gobierno, y velamos por su cumplimiento en todas nuestras decisiones estratégicas y operacionales.',
     label: 'Impacto Sostenible',
+    href: '/impacto-sostenible',
     image: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800&h=600&fit=crop'
   }
 ];
@@ -291,9 +293,9 @@ const pilaresList = [
                 <p class="text-base text-gray-700 dark:text-gray-300 leading-relaxed">
                   {pilar.description}
                 </p>
-                <div class="inline-block bg-gray-100 dark:bg-gray-800 px-6 py-3 rounded-lg">
+                <a href={pilar.href} class="inline-block bg-gray-100 dark:bg-gray-800 px-6 py-3 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
                   <span class="text-sm font-medium text-gray-900 dark:text-white">{pilar.label}</span>
-                </div>
+                </a>
               </div>
             </div>
           ))}
@@ -311,11 +313,11 @@ const pilaresList = [
               </h2>
               <div class="space-y-6">
                 <p class="text-base text-gray-800 dark:text-gray-300 leading-relaxed">
-                  Indra Group es un holding de empresas que operan con autonomía, pero comparten una misma 
+                  Mejihold Group es un holding de empresas que operan con autonomía, pero comparten una misma 
                   misión: impulsar cada día un futuro más seguro, conectado y sostenible para todos.
                 </p>
                 <p class="text-base text-gray-800 dark:text-gray-300 leading-relaxed">
-                  A través de nuestras marcas principales, <span class="font-semibold">Indra</span> —compañía referente a nivel global en los sectores 
+                  A través de nuestras marcas principales, <span class="font-semibold">Mejihold</span> —compañía referente a nivel global en los sectores 
                   de Defensa, Tráfico Aéreo y Movilidad— y <span class="font-semibold">Minsait</span> —empresa especializada y referencia mundial en 
                   transformación digital y consultoría TI— conectamos capacidades, talento y tecnología para generar 
                   impacto real en sectores clave de la sociedad.
@@ -324,17 +326,17 @@ const pilaresList = [
             </div>
             <!-- Right Brand Cards -->
             <div class="flex flex-col gap-4">
-              <!-- INDRA GROUP Card -->
+              <!-- MEJIHOLD GROUP Card -->
               <div class="bg-[#0a3d5c] text-white p-12 rounded-3xl flex items-center justify-center min-h-[200px]">
                 <div class="text-center">
-                  <div class="text-4xl font-light tracking-[0.2em]">INDRA</div>
+                  <div class="text-4xl font-light tracking-[0.2em]">MEJIHOLD</div>
                   <div class="text-xs font-light tracking-[0.4em] mt-2">GROUP</div>
                 </div>
               </div>
-              <!-- INDRA and MINSAIT Cards -->
+              <!-- MEJIHOLD and MINSAIT Cards -->
               <div class="grid grid-cols-2 gap-4">
                 <div class="bg-[#0d5570] text-white p-8 rounded-3xl flex items-center justify-center min-h-[200px]">
-                   <div class="text-2xl font-light tracking-[0.2em]">INDRA</div>
+                   <div class="text-2xl font-light tracking-[0.2em]">MEJIHOLD</div>
                 </div>
                 <div class="bg-[#5a2d47] text-white p-8 rounded-3xl flex items-center justify-center min-h-[200px]">
                    <div class="text-2xl font-light tracking-[0.2em]">MINSAIT</div>

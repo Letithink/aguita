@@ -2,7 +2,7 @@
 title: "Digital NOTAM: avisos que aportan seguridad y contribuyen a la puntualidad de los vuelos"
 description: "Los NOTAM digitales transforman la forma en que se distribuye información crítica a los pilotos."
 pubDate: 2025-11-27
-author: "Indra Group"
+author: "Mejihold Group"
 image: "https://images.unsplash.com/photo-1488085061387-422e29b40080?w=800&q=80"
 tags: ["Air Traffic"]
 ---

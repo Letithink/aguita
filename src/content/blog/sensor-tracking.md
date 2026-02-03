@@ -2,7 +2,7 @@
 title: "Sensor de Tracking o cómo monitorizar la 'basura espacial' garantiza un futuro más seguro"
 description: "Los sensores de tracking son esenciales para monitorizar desechos espaciales y proteger satélites activos."
 pubDate: 2025-12-31
-author: "Indra Group"
+author: "Mejihold Group"
 image: "https://images.unsplash.com/photo-1446776653964-20c1d3a81b06?w=800&q=80"
 tags: ["Space"]
 ---

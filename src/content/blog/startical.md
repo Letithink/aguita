@@ -2,7 +2,7 @@
 title: "Startical: ¿por qué los vuelos transoceánicos serán más seguros y eficientes?"
 description: "Startical está revolucionando la gestión del tráfico aéreo en rutas oceánicas."
 pubDate: 2026-01-16
-author: "Indra Group"
+author: "Mejihold Group"
 image: "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=800&q=80"
 tags: ["Air Traffic"]
 ---

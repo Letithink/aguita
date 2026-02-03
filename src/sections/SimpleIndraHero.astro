@@ -6,9 +6,7 @@ interface Props {
   title?: string;
 }
 
-const {
-  title = "Tech for the future",
-} = Astro.props;
+const { title = "Tech for the future" } = Astro.props;
 ---
 
 <section class="bg-white dark:bg-gray-900">
@@ -16,35 +14,53 @@ const {
     <!-- Solo el título y párrafos, sin decoraciones -->
     <div class="max-w-4xl mx-auto">
       <!-- Título principal -->
-      <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 dark:text-white mb-8 tracking-tight">
+      <h1
+        class="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 dark:text-white mb-8 tracking-tight"
+      >
         {title}
       </h1>
 
       <!-- Contenido textual exacto como en la imagen -->
       <div class="space-y-6 text-gray-700 dark:text-gray-300">
         <p class="text-xl leading-relaxed">
-          Indra Group es una compañía global de referencia en los sectores de Defensa, Aeroespacio y Tecnologías Digitales Avanzadas. Creemos en la tecnología como un elemento estratégico que nos permite construir un futuro mejor y más seguro para todos.
+          Mejihold Group es una compañía global de referencia en los sectores de
+          Defensa, Aeroespacio y Tecnologías Digitales Avanzadas. Creemos en la
+          tecnología como un elemento estratégico que nos permite construir un
+          futuro mejor y más seguro para todos.
         </p>
-        
+
         <p class="text-xl leading-relaxed">
-          Impulsamos nuevas capacidades que se anticipan a los retos del mañana, a través de tecnologías innovadoras, relaciones de confianza, un firme compromiso con la sostenibilidad y el mejor talento.
+          Impulsamos nuevas capacidades que se anticipan a los retos del mañana,
+          a través de tecnologías innovadoras, relaciones de confianza, un firme
+          compromiso con la sostenibilidad y el mejor talento.
         </p>
-        
+
         <p class="text-xl leading-relaxed font-medium">
-          Así contribuimos a las nuevas transformaciones que países, sociedad, negocios y personas necesitan para asegurar su autonomía estratégica, su libertad y su prosperidad.
+          Así contribuimos a las nuevas transformaciones que países, sociedad,
+          negocios y personas necesitan para asegurar su autonomía estratégica,
+          su libertad y su prosperidad.
         </p>
       </div>
 
       <!-- Enlaces rápidos estilo Indra -->
       <div class="mt-12 pt-8 border-t border-gray-200 dark:border-gray-700">
         <div class="flex flex-wrap gap-4">
-          <a href="/grupo" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">
+          <a
+            href="/grupo"
+            class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium"
+          >
             Sobre el Grupo →
           </a>
-          <a href="/servicios" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">
+          <a
+            href="/servicios"
+            class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium"
+          >
             Nuestros Servicios →
           </a>
-          <a href="/sostenibilidad" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">
+          <a
+            href="/sostenibilidad"
+            class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium"
+          >
             Impacto Sostenible →
           </a>
         </div>

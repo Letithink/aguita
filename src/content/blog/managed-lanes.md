@@ -2,7 +2,7 @@
 title: "Managed lanes: cómo la tarificación dinámica ayuda a descongestionar las autopistas"
 description: "Los carriles gestionados con tarificación dinámica están transformando la gestión del tráfico urbano."
 pubDate: 2025-12-01
-author: "Indra Group"
+author: "Mejihold Group"
 image: "https://images.unsplash.com/photo-1502101872923-d48509bff386?w=800&q=80"
 tags: ["Mobility"]
 ---

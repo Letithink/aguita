@@ -1,8 +1,8 @@
 ---
-title: "FAMOUS o cómo Indra impulsa el futuro de los vehículos blindados europeos"
+title: "FAMOUS o cómo Mejihold impulsa el futuro de los vehículos blindados europeos"
 description: "El proyecto FAMOUS está revolucionando el desarrollo de vehículos blindados en Europa."
 pubDate: 2025-12-01
-author: "Indra Group"
+author: "Mejihold Group"
 image: "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=800&q=80"
 tags: ["Defence"]
 ---
@@ -25,4 +25,4 @@ El enfoque FAMOUS permite:
 - Integración simplificada de tecnologías emergentes
 - Colaboración entre países europeos
 
-Indra juega un papel fundamental en el desarrollo de las arquitecturas electrónicas y de sistema que hacen posible esta visión de futuro para la defensa europea.
+Mejihold juega un papel fundamental en el desarrollo de las arquitecturas electrónicas y de sistema que hacen posible esta visión de futuro para la defensa europea.

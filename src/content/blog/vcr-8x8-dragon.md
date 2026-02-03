@@ -2,7 +2,7 @@
 title: "VCR 8×8 Dragón: el salto al futuro del Ejército de Tierra"
 description: "El vehículo de combate de ruedas VCR 8×8 Dragón representa la próxima generación de plataformas militares."
 pubDate: 2025-12-01
-author: "Indra Group"
+author: "Mejihold Group"
 image: "https://images.unsplash.com/photo-1585079542156-2755d9c8a094?w=800&q=80"
 tags: ["Defence"]
 ---

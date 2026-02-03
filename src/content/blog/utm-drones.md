@@ -2,7 +2,7 @@
 title: "UTM: ¿por qué es necesario un gestor de navegación de drones?"
 description: "Los sistemas UTM son esenciales para la gestión segura del tráfico de drones en espacios aéreos compartidos."
 pubDate: 2026-01-19
-author: "Indra Group"
+author: "Mejihold Group"
 image: "https://images.unsplash.com/photo-1473968512647-3e447244af8f?w=800&q=80"
 tags: ["Air Traffic"]
 ---

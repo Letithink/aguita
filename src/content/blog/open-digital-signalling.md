@@ -2,7 +2,7 @@
 title: "Open Digital Signalling: adiós a las barreras entre sistemas ferroviarios europeos"
 description: "La señalización digital abierta está eliminando las barreras técnicas entre sistemas ferroviarios."
 pubDate: 2026-01-12
-author: "Indra Group"
+author: "Mejihold Group"
 image: "https://images.unsplash.com/photo-1474487548417-781cb71495f3?w=800&q=80"
 tags: ["Mobility"]
 ---

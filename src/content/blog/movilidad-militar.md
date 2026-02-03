@@ -2,7 +2,7 @@
 title: "Movilidad Militar: tecnología para una defensa europea ágil y segura"
 description: "Cómo la tecnología avanzada está transformando la movilidad militar en Europa."
 pubDate: 2026-01-12
-author: "Indra Group"
+author: "Mejihold Group"
 image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=800&q=80"
 tags: ["Defence"]
 ---

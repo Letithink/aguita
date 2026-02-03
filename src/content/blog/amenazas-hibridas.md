@@ -2,7 +2,7 @@
 title: "Las amenazas híbridas, el nuevo enemigo invisible"
 description: "Análisis de las amenazas híbridas que representan uno de los mayores desafíos para la seguridad moderna."
 pubDate: 2025-12-09
-author: "Indra Group"
+author: "Mejihold Group"
 image: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=800&q=80"
 tags: ["Defence"]
 ---

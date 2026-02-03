@@ -2,7 +2,7 @@
 title: "¿Por qué los carros de combate son estratégicos en el escenario bélico actual?"
 description: "El papel estratégico de los carros de combate en los conflictos modernos."
 pubDate: 2025-12-03
-author: "Indra Group"
+author: "Mejihold Group"
 image: "https://images.unsplash.com/photo-1579003593419-98f949b9398f?w=800&q=80"
 tags: ["Defence"]
 ---

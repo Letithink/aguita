@@ -1,52 +1,65 @@
 ---
 // src/components/ProjectsSection.astro
 // Importaciones y datos
-import ProjectCard from './ProjectCard.astro';
+import ProjectCard from "./ProjectCard.astro";
 
 // Datos estructurados (podría venir de un API o CMS)
 const projectsData = [
   {
     id: 1,
-    title: "Indra Group firma un acuerdo con la escudería BWT Alpine Fórmula One Team",
-    description: "Se incorporará IndraMind, la plataforma soberana de inteligencia artificial de Indra Group, al ecosistema operativo del equipo.",
-    imageUrl: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&q=80",
-    imageAlt: "BWT Alpine F1 Team"
+    title:
+      "Mejihold Group firma un acuerdo con la escudería BWT Alpine Fórmula One Team",
+    description:
+      "Se incorporará MejiholdMind, la plataforma soberana de inteligencia artificial de Mejihold Group, al ecosistema operativo del equipo.",
+    imageUrl:
+      "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&q=80",
+    imageAlt: "BWT Alpine F1 Team",
   },
   {
     id: 2,
-    title: "Indra Group en la red de transporte público de Londres",
-    description: "TfL ha adjudicado a Indra Group el proyecto para gestionar los sistemas de ticketing y control de acceso en toda la red de transporte público de Londres por un importe cerca de 1.000 millones de euros.",
-    imageUrl: "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=800&q=80",
-    imageAlt: "Transporte público de Londres"
+    title: "Mejihold Group en la red de transporte público de Londres",
+    description:
+      "TfL ha adjudicado a Mejihold Group el proyecto para gestionar los sistemas de ticketing y control de acceso en toda la red de transporte público de Londres por un importe cerca de 1.000 millones de euros.",
+    imageUrl:
+      "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=800&q=80",
+    imageAlt: "Transporte público de Londres",
   },
   {
     id: 3,
-    title: "Indra Group sustituirá los radares de la FAA (EE.UU.)",
-    description: "La Administración Federal de Aviación (FAA) le ha adjudicado un contrato de 342 millones de dólares para la fabricación de radares de vigilancia del tráfico aéreo de próxima generación.",
-    imageUrl: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&q=80",
-    imageAlt: "Radar FAA"
+    title: "Mejihold Group sustituirá los radares de la FAA (EE.UU.)",
+    description:
+      "La Administración Federal de Aviación (FAA) le ha adjudicado un contrato de 342 millones de dólares para la fabricación de radares de vigilancia del tráfico aéreo de próxima generación.",
+    imageUrl:
+      "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&q=80",
+    imageAlt: "Radar FAA",
   },
   {
     id: 4,
     title: "Innovación tecnológica en sistemas críticos",
-    description: "Desarrollo e implementación de soluciones tecnológicas avanzadas para sectores estratégicos que requieren la máxima fiabilidad y seguridad.",
-    imageUrl: "https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&q=80",
-    imageAlt: "Tecnología innovadora"
+    description:
+      "Desarrollo e implementación de soluciones tecnológicas avanzadas para sectores estratégicos que requieren la máxima fiabilidad y seguridad.",
+    imageUrl:
+      "https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&q=80",
+    imageAlt: "Tecnología innovadora",
   },
   {
     id: 5,
     title: "Infraestructura digital para ciudades inteligentes",
-    description: "Soluciones integrales para la transformación digital de infraestructuras urbanas, mejorando la eficiencia y calidad de vida de los ciudadanos.",
-    imageUrl: "https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=800&q=80",
-    imageAlt: "Ciudad inteligente"
+    description:
+      "Soluciones integrales para la transformación digital de infraestructuras urbanas, mejorando la eficiencia y calidad de vida de los ciudadanos.",
+    imageUrl:
+      "https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=800&q=80",
+    imageAlt: "Ciudad inteligente",
   },
   {
     id: 6,
     title: "Sistemas de gestión del tráfico aéreo",
-    description: "Tecnología de vanguardia para la gestión y control del espacio aéreo, garantizando la máxima seguridad en las operaciones aeronáuticas.",
-    imageUrl: "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=800&q=80",
-    imageAlt: "Control tráfico aéreo"
-  }
+    description:
+      "Tecnología de vanguardia para la gestión y control del espacio aéreo, garantizando la máxima seguridad en las operaciones aeronáuticas.",
+    imageUrl:
+      "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=800&q=80",
+    imageAlt: "Control tráfico aéreo",
+  },
 ];
 ---
 
@@ -55,20 +68,24 @@ const projectsData = [
     <!-- Header opcional -->
     <header class="section-header">
       <h1 class="section-title">Proyectos destacados</h1>
-      <p class="section-subtitle">Soluciones innovadoras de Indra Group a nivel global</p>
+      <p class="section-subtitle">
+        Soluciones innovadoras de Mejihold Group a nivel global
+      </p>
     </header>
-    
+
     <!-- Grid de tarjetas -->
     <div class="cards-grid">
-      {projectsData.map(project => (
-        <ProjectCard 
-          title={project.title}
-          description={project.description}
-          imageUrl={project.imageUrl}
-          imageAlt={project.imageAlt}
-          id={project.id}
-        />
-      ))}
+      {
+        projectsData.map((project) => (
+          <ProjectCard
+            title={project.title}
+            description={project.description}
+            imageUrl={project.imageUrl}
+            imageAlt={project.imageAlt}
+            id={project.id}
+          />
+        ))
+      }
     </div>
   </div>
 </section>
@@ -76,7 +93,7 @@ const projectsData = [
 <style>
   /* Variables CSS - Ahora con scope local */
   :root {
-    --color-bg-section: #F8F9FA;
+    --color-bg-section: #f8f9fa;
     --max-width-container: 1400px;
     --padding-section-vertical: 80px;
     --padding-section-horizontal: 24px;
@@ -95,7 +112,13 @@ const projectsData = [
     background-color: var(--color-bg-section);
     padding: var(--padding-section-vertical) var(--padding-section-horizontal);
     min-height: 100vh;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-family:
+      "Inter",
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      Roboto,
+      sans-serif;
   }
 
   /* Contenedor principal */
@@ -114,13 +137,13 @@ const projectsData = [
   .section-title {
     font-size: 48px;
     font-weight: 700;
-    color: #1F2937;
+    color: #1f2937;
     margin-bottom: 16px;
   }
 
   .section-subtitle {
     font-size: 20px;
-    color: #6B7280;
+    color: #6b7280;
     max-width: 600px;
     margin: 0 auto;
     line-height: 1.5;
@@ -138,15 +161,15 @@ const projectsData = [
     .cards-grid {
       grid-template-columns: repeat(2, 1fr);
     }
-    
+
     :root {
       --padding-section-vertical: 60px;
     }
-    
+
     .section-title {
       font-size: 36px;
     }
-    
+
     .section-subtitle {
       font-size: 18px;
     }
@@ -156,17 +179,17 @@ const projectsData = [
     .cards-grid {
       grid-template-columns: 1fr;
     }
-    
+
     :root {
       --padding-section-vertical: 40px;
       --padding-section-horizontal: 16px;
       --gap-cards: 20px;
     }
-    
+
     .section-title {
       font-size: 28px;
     }
-    
+
     .section-subtitle {
       font-size: 16px;
     }

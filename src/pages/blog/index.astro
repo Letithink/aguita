@@ -1,12 +1,10 @@
 ---
-
 import { getCollection } from "astro:content";
 import IndraPageLayout from "../../layouts/IndraPageLayout.astro";
 import IndraVisualHero from "../../components/widgets/IndraVisualHero.astro";
 
 const allPosts = await getCollection("blog");
 allPosts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
-
 
 const defencePosts = allPosts.filter((post) =>
     post.data.tags?.includes("Defence"),
@@ -20,7 +18,7 @@ const mobilityPosts = allPosts.filter((post) =>
 );
 
 const pageTitle = "i2i Blog";
-const pageDescription = "insights 2 impact: la voz de Indra Group";
+const pageDescription = "insights 2 impact: la voz de Mejihold Group";
 ---
 
 <IndraPageLayout
@@ -41,7 +39,6 @@ const pageDescription = "insights 2 impact: la voz de Indra Group";
         height="min-h-[50vh]"
     />
 
- 
     <section class="py-12 md:py-16 bg-white border-b border-gray-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16">
@@ -50,7 +47,7 @@ const pageDescription = "insights 2 impact: la voz de Indra Group";
                     <h2
                         class="text-xl md:text-2xl font-normal text-slate-800 leading-relaxed"
                     >
-                        insights 2 impact: la voz de Indra Group
+                        insights 2 impact: la voz de Mejihold Group
                     </h2>
                 </div>
 

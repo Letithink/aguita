@@ -2,7 +2,7 @@
 title: "La torre digital remota más avanzada del mundo está en…"
 description: "Descubre dónde se encuentra la torre de control remota más avanzada del mundo."
 pubDate: 2025-11-28
-author: "Indra Group"
+author: "Mejihold Group"
 image: "https://images.unsplash.com/photo-1540962351504-03099e0a754b?w=800&q=80"
 tags: ["Air Traffic"]
 ---

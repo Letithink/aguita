@@ -2,7 +2,7 @@
 title: "Radios Park Air: 'la voz' para despegues y aterrizajes seguros"
 description: "Los sistemas de comunicación Park Air son fundamentales para la seguridad en aeropuertos."
 pubDate: 2025-11-27
-author: "Indra Group"
+author: "Mejihold Group"
 image: "https://images.unsplash.com/photo-1578575437130-527eed3abbec?w=800&q=80"
 tags: ["Air Traffic"]
 ---

@@ -2,7 +2,7 @@
 title: "¿Cómo se fabrica un carro de combate? ¿Es como producir un automóvil?"
 description: "El complejo proceso de fabricación de vehículos blindados militares."
 pubDate: 2025-12-03
-author: "Indra Group"
+author: "Mejihold Group"
 image: "https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=800&q=80"
 tags: ["Defence"]
 ---

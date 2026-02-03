@@ -2,7 +2,7 @@
 title: "Sistema Galileo: la soberanía tecnológica europea cuelga del cielo"
 description: "Galileo es el sistema de navegación por satélite europeo que garantiza independencia tecnológica."
 pubDate: 2025-12-31
-author: "Indra Group"
+author: "Mejihold Group"
 image: "https://images.unsplash.com/photo-1614728423169-3f65fd722b7e?w=800&q=80"
 tags: ["Space"]
 ---

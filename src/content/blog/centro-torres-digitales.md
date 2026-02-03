@@ -2,7 +2,7 @@
 title: "Así opera el mayor centro de torres digitales remotas del mundo"
 description: "Un vistazo al funcionamiento del centro de control remoto más grande del planeta."
 pubDate: 2025-11-26
-author: "Indra Group"
+author: "Mejihold Group"
 image: "https://images.unsplash.com/photo-1551244072-5d12893278ab?w=800&q=80"
 tags: ["Air Traffic"]
 ---

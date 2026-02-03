@@ -2,7 +2,7 @@
 title: "El desafío actual en la gestión del tráfico ferroviario"
 description: "Los sistemas modernos de gestión ferroviaria enfrentan desafíos complejos de capacidad y seguridad."
 pubDate: 2025-12-01
-author: "Indra Group"
+author: "Mejihold Group"
 image: "https://images.unsplash.com/photo-1554672723-d42a16e533db?w=800&q=80"
 tags: ["Mobility"]
 ---

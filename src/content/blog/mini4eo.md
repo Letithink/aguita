@@ -1,8 +1,8 @@
 ---
-title: "Mini4EO de Indra: un pequeño gran observador de la Tierra"
+title: "Mini4EO de Mejihold: un pequeño gran observador de la Tierra"
 description: "El Mini4EO es un microsatélite innovador para observación terrestre con capacidades avanzadas."
 pubDate: 2025-12-31
-author: "Indra Group"
+author: "Mejihold Group"
 image: "https://images.unsplash.com/photo-1516849677043-ef67c9557e16?w=800&q=80"
 tags: ["Space"]
 ---
